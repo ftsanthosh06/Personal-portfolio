@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+<div class="prog" aria-hidden="true"></div>
 <div class="dot"></div><div class="badge"><span>EXPLORE</span></div>
 <div class="pre" aria-hidden="true"><i class="t"></i><i class="b"></i><b id="pct">00%</b></div>
 <nav><a href="#top">Santhosh Kumar</a><div><a href="#work">Work</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div></nav>
@@ -38,6 +39,11 @@
 <div class="mq a" aria-hidden="true"><div><span>Full-stack developer</span><span>React</span><span>MySQL</span><span>Movie-Mate</span><span>Full-stack developer</span><span>React</span><span>MySQL</span><span>Movie-Mate</span></div></div>
 
 <section class="work" id="work">
+  <svg class="deco deco-work" viewBox="0 0 600 600" aria-hidden="true">
+    <circle class="orb-slow" cx="300" cy="300" r="240" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="10 14"/>
+    <circle class="orb-rev" cx="300" cy="300" r="170" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="4 10"/>
+    <polygon class="geo-float" points="300,75 495,187 495,413 300,525 105,413 105,187" fill="none" stroke="currentColor" stroke-width="1"/>
+  </svg>
   <div class="track">
     <div class="head"><h2>Selected work</h2><p>Scroll sideways through Movie-Mate.</p></div>
     <article class="panel w1" data-explore>
@@ -64,6 +70,11 @@
 <div class="mq b r" aria-hidden="true"><div><span>Movie-Mate</span><span>Render</span><span>Vercel</span><span>Full-stack</span><span>Movie-Mate</span><span>Render</span><span>Vercel</span><span>Full-stack</span></div></div>
 
 <section class="exp light pad" id="experience">
+  <svg class="deco deco-exp" viewBox="0 0 420 420" aria-hidden="true">
+    <circle class="orb-slow" cx="210" cy="210" r="185" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="14 10"/>
+    <circle class="orb-rev" cx="210" cy="210" r="128" fill="none" stroke="currentColor" stroke-width="1"/>
+    <rect class="geo-float" x="115" y="115" width="190" height="190" fill="none" stroke="currentColor" stroke-width="1" transform="rotate(45 210 210)"/>
+  </svg>
   <h2 class="sec">Experience <span>&amp; education</span></h2>
   <article class="row"><span class="num">01</span><div><h3>Full-Stack Development Intern</h3><p class="where">Orvionar Tech · Jun – Aug 2026</p>
     <ul><li>Built Movie-Mate, a full-stack movie rating and review web app.</li><li>Worked on front-end development, back-end integration, database management, React and REST APIs.</li><li>Used Git and GitHub for version control and deployed on Render and Vercel.</li><li>Applied debugging, testing and problem-solving throughout development.</li></ul></div></article>
@@ -73,12 +84,110 @@
 </section>
 
 <section class="skills pad" id="skills">
-  <h2 class="sec">Toolkit</h2>
-  <div class="grid"><div class="skill"><h3>Frontend</h3><ul><li>HTML</li><li>CSS</li><li>JavaScript</li><li>React</li></ul></div><div class="skill"><h3>Languages</h3><ul><li>Python</li><li>Java</li><li>OOP</li><li>Problem solving</li></ul></div><div class="skill"><h3>Backend &amp; data</h3><ul><li>REST APIs</li><li>MySQL</li><li>SQL</li></ul></div><div class="skill"><h3>Tools &amp; deploy</h3><ul><li>Git</li><li>GitHub</li><li>VS Code</li><li>Render</li><li>Vercel</li></ul></div></div>
+  <svg class="deco deco-skills" viewBox="0 0 460 460" aria-hidden="true">
+    <polygon class="orb-slow" points="230,30 403,130 403,330 230,430 57,330 57,130" fill="none" stroke="currentColor" stroke-width="1.2"/>
+    <polygon class="orb-rev" points="230,90 351,160 351,300 230,370 109,300 109,160" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="8 8"/>
+    <circle class="geo-float" cx="230" cy="230" r="65" fill="none" stroke="currentColor" stroke-width="1"/>
+  </svg>
+  <div class="sec-head">
+    <h2 class="sec">Toolkit</h2>
+    <p class="skills-hint">Press any skill to see what I built with it</p>
+  </div>
+  <div class="grid">
+    <div class="skill">
+      <h3>Frontend</h3>
+      <ul class="skill-list">
+        <li>
+          <button type="button" class="skill-btn" aria-expanded="false"><span>HTML</span><i aria-hidden="true">+</i></button>
+          <div class="skill-desc"><div class="skill-desc-inner"><p>Structured semantic layouts, accessible forms, and clean section markup across Movie-Mate’s pages and this portfolio site.</p></div></div>
+        </li>
+        <li>
+          <button type="button" class="skill-btn" aria-expanded="false"><span>CSS</span><i aria-hidden="true">+</i></button>
+          <div class="skill-desc"><div class="skill-desc-inner"><p>Crafted responsive grids, dark/light color palettes, custom cursor styling, and smooth transitions for Movie-Mate and this portfolio.</p></div></div>
+        </li>
+        <li>
+          <button type="button" class="skill-btn" aria-expanded="false"><span>JavaScript</span><i aria-hidden="true">+</i></button>
+          <div class="skill-desc"><div class="skill-desc-inner"><p>Built interactive UI behavior, client-side validation, canvas motion, and GSAP scroll animations across web projects.</p></div></div>
+        </li>
+        <li>
+          <button type="button" class="skill-btn" aria-expanded="false"><span>React</span><i aria-hidden="true">+</i></button>
+          <div class="skill-desc"><div class="skill-desc-inner"><p>Developed Movie-Mate’s component-driven frontend, including movie discovery, search/filter, ratings, reviews, and the admin dashboard.</p></div></div>
+        </li>
+      </ul>
+    </div>
+    <div class="skill">
+      <h3>Languages</h3>
+      <ul class="skill-list">
+        <li>
+          <button type="button" class="skill-btn" aria-expanded="false"><span>Python</span><i aria-hidden="true">+</i></button>
+          <div class="skill-desc"><div class="skill-desc-inner"><p>Powered Movie-Mate’s Flask backend logic and API handlers, alongside academic coursework in Data Analytics and DBMS.</p></div></div>
+        </li>
+        <li>
+          <button type="button" class="skill-btn" aria-expanded="false"><span>Java</span><i aria-hidden="true">+</i></button>
+          <div class="skill-desc"><div class="skill-desc-inner"><p>Implemented object-oriented programs and foundational data structure solutions throughout Computer Science coursework.</p></div></div>
+        </li>
+        <li>
+          <button type="button" class="skill-btn" aria-expanded="false"><span>OOP</span><i aria-hidden="true">+</i></button>
+          <div class="skill-desc"><div class="skill-desc-inner"><p>Structured reusable backend modules and application models using encapsulation and clean separation of concerns.</p></div></div>
+        </li>
+        <li>
+          <button type="button" class="skill-btn" aria-expanded="false"><span>Problem solving</span><i aria-hidden="true">+</i></button>
+          <div class="skill-desc"><div class="skill-desc-inner"><p>Debugged full-stack API/database integration issues and handled edge cases in Movie-Mate’s rating averages and user roles.</p></div></div>
+        </li>
+      </ul>
+    </div>
+    <div class="skill">
+      <h3>Backend &amp; data</h3>
+      <ul class="skill-list">
+        <li>
+          <button type="button" class="skill-btn" aria-expanded="false"><span>REST APIs</span><i aria-hidden="true">+</i></button>
+          <div class="skill-desc"><div class="skill-desc-inner"><p>Connected Movie-Mate’s React frontend to Flask endpoints for sign-in, movie search, review submission, and admin management.</p></div></div>
+        </li>
+        <li>
+          <button type="button" class="skill-btn" aria-expanded="false"><span>MySQL</span><i aria-hidden="true">+</i></button>
+          <div class="skill-desc"><div class="skill-desc-inner"><p>Designed relational schemas for users, movies, and reviews to store and serve Movie-Mate’s live application data.</p></div></div>
+        </li>
+        <li>
+          <button type="button" class="skill-btn" aria-expanded="false"><span>SQL</span><i aria-hidden="true">+</i></button>
+          <div class="skill-desc"><div class="skill-desc-inner"><p>Wrote queries for filtering movies, calculating average ratings, counting dashboard totals, and updating user permissions.</p></div></div>
+        </li>
+      </ul>
+    </div>
+    <div class="skill">
+      <h3>Tools &amp; deploy</h3>
+      <ul class="skill-list">
+        <li>
+          <button type="button" class="skill-btn" aria-expanded="false"><span>Git</span><i aria-hidden="true">+</i></button>
+          <div class="skill-desc"><div class="skill-desc-inner"><p>Managed commits, tracked changes cleanly, and maintained version history during Movie-Mate development and this portfolio.</p></div></div>
+        </li>
+        <li>
+          <button type="button" class="skill-btn" aria-expanded="false"><span>GitHub</span><i aria-hidden="true">+</i></button>
+          <div class="skill-desc"><div class="skill-desc-inner"><p>Hosted full-stack project repositories, collaborated on internship codebases, and wired branches for automated deployment.</p></div></div>
+        </li>
+        <li>
+          <button type="button" class="skill-btn" aria-expanded="false"><span>VS Code</span><i aria-hidden="true">+</i></button>
+          <div class="skill-desc"><div class="skill-desc-inner"><p>Primary development environment for building, debugging, and testing frontend UI, Python APIs, and static sites.</p></div></div>
+        </li>
+        <li>
+          <button type="button" class="skill-btn" aria-expanded="false"><span>Render</span><i aria-hidden="true">+</i></button>
+          <div class="skill-desc"><div class="skill-desc-inner"><p>Deployed Movie-Mate’s backend services and this static portfolio site with automated builds directly from GitHub.</p></div></div>
+        </li>
+        <li>
+          <button type="button" class="skill-btn" aria-expanded="false"><span>Vercel</span><i aria-hidden="true">+</i></button>
+          <div class="skill-desc"><div class="skill-desc-inner"><p>Deployed and hosted Movie-Mate’s React frontend for fast production delivery and live user access.</p></div></div>
+        </li>
+      </ul>
+    </div>
+  </div>
   <p class="soft">Communication · Teamwork · Adaptability · Time management</p>
 </section>
 
 <section class="contact pad" id="contact">
+  <svg class="deco deco-contact" viewBox="0 0 560 560" aria-hidden="true">
+    <circle class="orb-slow" cx="280" cy="280" r="240" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="12 14"/>
+    <circle class="orb-rev" cx="280" cy="280" r="180" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="5 9"/>
+    <circle class="pulse-ring" cx="280" cy="280" r="115" fill="none" stroke="currentColor" stroke-width="1"/>
+  </svg>
   <h2>Let’s build something.</h2>
   <p class="pref">Open to Trichy · Chennai · Remote · Hybrid</p>
   <div class="links">
