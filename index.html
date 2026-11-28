@@ -18,14 +18,19 @@
 <nav>
   <a href="#top">Santhosh Kumar</a>
   <div><a href="#work">Work</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#hobbies">Hobbies</a><a href="#contact">Contact</a></div>
-  <button type="button" class="theme-btn" id="themeBtn" aria-label="Switch color theme" aria-pressed="false">
-    <svg class="ico-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v2.5M12 19.5V22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M2 12h2.5M19.5 12H22M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-    <svg class="ico-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 14.4A8.5 8.5 0 0 1 9.6 3.8a8.5 8.5 0 1 0 10.6 10.6Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
-    <span class="theme-txt">Dark</span>
+  <button type="button" class="theme-btn" id="themeBtn" aria-label="Switch to dark mode" aria-pressed="false" title="Toggle dark / light mode">
+    <span class="theme-ico" aria-hidden="true">
+      <svg class="ico-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v2.5M12 19.5V22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M2 12h2.5M19.5 12H22M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <svg class="ico-moon" viewBox="0 0 24 24"><path d="M20.2 14.4A8.5 8.5 0 0 1 9.6 3.8a8.5 8.5 0 1 0 10.6 10.6Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+    </span>
   </button>
 </nav>
 
 <header class="intro" id="top">
+  <svg class="deco deco-intro" viewBox="0 0 700 700" aria-hidden="true">
+    <circle class="orb-slow" cx="350" cy="350" r="300" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="10 14"/>
+    <circle class="orb-rev" cx="350" cy="350" r="220" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="4 10"/>
+  </svg>
   <div class="lap">
     <div class="lid"><div class="disp">
       <canvas id="fx" aria-hidden="true"></canvas>
@@ -43,7 +48,7 @@
     </div></div>
     <div class="base"></div>
   </div>
-  <p class="hint">Scroll to step inside</p>
+  <div class="hint"><span>Scroll to step inside</span><i class="hint-line" aria-hidden="true"></i></div>
 </header>
 
 <div class="mq a" aria-hidden="true"><div><span>Full-stack developer</span><span>React</span><span>MySQL</span><span>Movie-Mate</span><span>Full-stack developer</span><span>React</span><span>MySQL</span><span>Movie-Mate</span></div></div>

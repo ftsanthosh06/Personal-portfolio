@@ -4,13 +4,12 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
 
 /* dark & light theme toggle */
-const root=document.documentElement,themeBtn=document.getElementById('themeBtn'),themeTxt=themeBtn.querySelector('.theme-txt');
+const root=document.documentElement,themeBtn=document.getElementById('themeBtn');
 function applyTheme(t,save){
   root.setAttribute('data-theme',t);
   const dark=t==='dark';
   themeBtn.setAttribute('aria-pressed',String(dark));
   themeBtn.setAttribute('aria-label',dark?'Switch to light mode':'Switch to dark mode');
-  themeTxt.textContent=dark?'Light':'Dark';
   if(save){try{localStorage.setItem('theme',t)}catch(e){}}
 }
 applyTheme(root.getAttribute('data-theme')==='dark'?'dark':'light',false);
@@ -56,7 +55,7 @@ const blobs=[{hx:.28,hy:.38,r:.2,c:'#BA9B5F'},{hx:.72,hy:.3,r:.15,c:'#5E775E'},{
 const m={x:-999,y:-999,vx:0,vy:0};let lx=0,ly=0;
 addEventListener('pointermove',e=>{m.vx=e.clientX-lx;m.vy=e.clientY-ly;lx=e.clientX;ly=e.clientY;m.x=e.clientX;m.y=e.clientY});
 let scrollK=0;
-ScrollTrigger.create({trigger:'.intro',start:'top top',end:'+=260%',onUpdate:s=>scrollK=s.progress});
+ScrollTrigger.create({trigger:'.intro',start:'top top',end:'+=185%',onUpdate:s=>scrollK=s.progress});
 function path(b,t,k){
   const R=Math.min(W,H)*b.r*(1+scrollK*.5)*k;
   cx.beginPath();
@@ -213,14 +212,16 @@ const lap=document.querySelector('.lap'),disp=lap.querySelector('.disp');
 const oy=()=>(disp.offsetTop+disp.offsetHeight/2)/lap.offsetHeight*100;
 const place=()=>gsap.set(lap,{xPercent:-50,yPercent:-oy(),transformOrigin:'50% '+oy()+'%'});
 place();ScrollTrigger.addEventListener('refreshInit',place);
-gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:'.intro',start:'top top',end:'+=260%',pin:true,scrub:.6,invalidateOnRefresh:true}})
- .to(lap,{scale:()=>Math.max(innerWidth/disp.offsetWidth,innerHeight/disp.offsetHeight)*1.02,ease:'power2.inOut',duration:1},0)
- .to('.base,.hint',{opacity:0,duration:.25},0)
- .to('.l1',{opacity:0,duration:.25},.55)
- .to('#fx',{opacity:.18,duration:.3},.6)
- .to('.l2',{opacity:1,duration:.3},.72)
- .from('.l2 > *',{y:30,opacity:0,stagger:.08,duration:.3},.75)
- .to({},{duration:.35});
+gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:'.intro',start:'top top',end:'+=185%',pin:true,scrub:.12,invalidateOnRefresh:true}})
+ .to(lap,{scale:()=>Math.max(innerWidth/disp.offsetWidth,innerHeight/disp.offsetHeight)*1.02,ease:'power1.out',duration:1},0)
+ .to('.deco-intro',{scale:1.35,rotation:90,opacity:0,ease:'power1.out',duration:.65},0)
+ .to('.base',{y:24,opacity:0,duration:.25},0)
+ .to('.hint',{y:18,opacity:0,duration:.22},0)
+ .to('.l1',{y:-18,opacity:0,duration:.24},.46)
+ .to('#fx',{opacity:.18,duration:.28},.5)
+ .to('.l2',{opacity:1,duration:.28},.62)
+ .from('.l2 > *',{y:26,opacity:0,stagger:.06,duration:.26},.65)
+ .to({},{duration:.12});
 
 /* pinned horizontal gallery with gold mask wipes */
 const mm=gsap.matchMedia();
