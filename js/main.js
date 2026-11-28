@@ -274,5 +274,140 @@ if(!reduce){
   gsap.utils.toArray('.hobby-card').forEach((card,i)=>{
     gsap.from(card,{y:48,opacity:0,duration:.85,delay:i*.12,ease:'expo.out',clearProps:'transform',scrollTrigger:{trigger:'.hobby-grid',start:'top 86%'}});
   });
+  gsap.to('.deco-resume',{rotation:-40,y:-35,ease:'none',scrollTrigger:{trigger:'.resume',start:'top bottom',end:'bottom top',scrub:1}});
+  gsap.from('.resume-glass',{y:50,opacity:0,duration:.9,ease:'expo.out',clearProps:'transform',scrollTrigger:{trigger:'.resume-glass',start:'top 86%'}});
   gsap.from('.contact h2,.contact .pref,.contact .links',{y:40,opacity:0,stagger:.12,duration:.9,ease:'expo.out',scrollTrigger:{trigger:'.contact',start:'top 82%'}});
 }
+
+/* resume showcase: flip page, PDF toggle, full screen modal, options prompt, print, copy link */
+(function(){
+  const book=document.getElementById('resumeBook'),stage=document.getElementById('resumeStage'),pdfWrap=document.getElementById('resumePdfWrap'),frame=document.getElementById('resumeFrame');
+  const flipBtn=document.getElementById('resumeFlipBtn'),modeBtn=document.getElementById('resumeModeBtn'),fsBtn=document.getElementById('resumeFsBtn'),printBtn=document.getElementById('resumePrintBtn'),copyBtn=document.getElementById('resumeCopyBtn');
+  const pageBadge=document.getElementById('resumePageBadge'),feedback=document.getElementById('resumeFeedback');
+  const modal=document.getElementById('resumeModal'),modalStage=document.getElementById('modalStage'),modalFrame=document.getElementById('resumeModalFrame');
+  const modalFlipBtn=document.getElementById('modalFlipBtn'),modalModeBtn=document.getElementById('modalModeBtn'),modalPageBadge=document.getElementById('modalPageBadge'),modalPrintBtn=document.getElementById('modalPrintBtn'),modalClose=document.getElementById('resumeModalClose');
+  const promptEl=document.getElementById('resumePrompt'),askBtn=document.getElementById('resumeAskBtn'),promptClose=document.getElementById('promptClose');
+  const promptDownload=document.getElementById('promptDownload'),promptFs=document.getElementById('promptFullscreen'),promptFlip=document.getElementById('promptFlip'),promptCopy=document.getElementById('promptCopy'),promptJump=document.getElementById('promptJump');
+
+  let flipped=false,pdfMode=false,fbTimer=null;
+  function showMsg(txt){
+    feedback.textContent=txt;
+    if(fbTimer)clearTimeout(fbTimer);
+    fbTimer=setTimeout(()=>feedback.textContent='',2400);
+  }
+  function syncFlip(){
+    book.classList.toggle('is-flipped',flipped);
+    const label=flipped?'Page 2 / 2':'Page 1 / 2';
+    pageBadge.textContent=label;
+    modalPageBadge.textContent=label;
+    flipBtn.textContent=flipped?'Flip page (2/2)':'Flip page (1/2)';
+    modalFlipBtn.textContent=flipped?'Flip to page 1':'Flip to page 2';
+  }
+  function flipPage(){
+    if(pdfMode)togglePdfMode(false);
+    flipped=!flipped;
+    syncFlip();
+    setTimeout(()=>ScrollTrigger.refresh(),420);
+  }
+  function togglePdfMode(force){
+    pdfMode=typeof force==='boolean'?force:!pdfMode;
+    const inModal=!modal.hidden;
+    if(pdfMode){
+      if(inModal){
+        if(!modalFrame.src)modalFrame.src='assets/Santhosh_Resume.pdf#view=FitH';
+        modalStage.hidden=true;modalFrame.hidden=false;
+      }else{
+        if(!frame.src)frame.src=frame.dataset.src;
+        book.hidden=true;pdfWrap.hidden=false;
+      }
+      modeBtn.textContent='Flip sheet view';
+      modalModeBtn.textContent='Flip sheet view';
+      flipBtn.disabled=true;modalFlipBtn.disabled=true;
+    }else{
+      book.hidden=false;pdfWrap.hidden=true;
+      modalStage.hidden=false;modalFrame.hidden=true;
+      modeBtn.textContent='PDF view';
+      modalModeBtn.textContent='PDF view';
+      flipBtn.disabled=false;modalFlipBtn.disabled=false;
+    }
+    setTimeout(()=>ScrollTrigger.refresh(),150);
+  }
+  function openModal(){
+    closePrompt();
+    modalStage.appendChild(book);
+    if(pdfMode){
+      if(!modalFrame.src)modalFrame.src='assets/Santhosh_Resume.pdf#view=FitH';
+      modalStage.hidden=true;modalFrame.hidden=false;
+    }else{
+      book.hidden=false;modalStage.hidden=false;modalFrame.hidden=true;
+    }
+    modal.hidden=false;modal.setAttribute('aria-hidden','false');
+    document.body.style.overflow='hidden';
+    if(!reduce)gsap.fromTo('.g-modal-shell',{scale:.95,opacity:0},{scale:1,opacity:1,duration:.28,ease:'power2.out'});
+  }
+  function closeModal(){
+    if(modal.hidden)return;
+    stage.insertBefore(book,pdfWrap);
+    if(pdfMode){book.hidden=true;pdfWrap.hidden=false;}else{book.hidden=false;pdfWrap.hidden=true;}
+    modal.hidden=true;modal.setAttribute('aria-hidden','true');
+    document.body.style.overflow='';
+    ScrollTrigger.refresh();
+  }
+  function openPrompt(){
+    promptEl.hidden=false;promptEl.setAttribute('aria-hidden','false');
+    document.body.style.overflow='hidden';
+    if(!reduce)gsap.fromTo('.g-prompt-card',{y:18,scale:.96,opacity:0},{y:0,scale:1,opacity:1,duration:.26,ease:'power2.out'});
+  }
+  function closePrompt(){
+    if(promptEl.hidden)return;
+    promptEl.hidden=true;promptEl.setAttribute('aria-hidden','true');
+    if(modal.hidden)document.body.style.overflow='';
+  }
+  function printResume(){
+    try{
+      const w=window.open('assets/Santhosh_Resume.pdf','_blank','noopener');
+      if(w)w.addEventListener('load',()=>{try{w.print()}catch(e){}});
+    }catch(e){}
+    showMsg('Opened résumé for printing');
+  }
+  function copyResumeLink(){
+    const url=new URL('assets/Santhosh_Resume.pdf',window.location.href).href;
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(()=>showMsg('Résumé link copied!')).catch(()=>showMsg('Link: '+url));
+    }else{showMsg('Link: '+url)}
+  }
+  function downloadResume(){
+    const a=document.createElement('a');
+    a.href='assets/Santhosh_Resume.pdf';a.download='Santhosh_Resume.pdf';
+    document.body.appendChild(a);a.click();a.remove();
+    showMsg('Downloading Santhosh_Resume.pdf…');
+  }
+  function scrollToResume(){
+    const el=document.getElementById('resume');
+    if(el)window.scrollTo({top:el.getBoundingClientRect().top+window.scrollY,behavior:reduce?'auto':'smooth'});
+  }
+
+  flipBtn.addEventListener('click',flipPage);
+  modalFlipBtn.addEventListener('click',flipPage);
+  document.querySelectorAll('[data-flip]').forEach(b=>b.addEventListener('click',flipPage));
+  modeBtn.addEventListener('click',()=>togglePdfMode());
+  modalModeBtn.addEventListener('click',()=>togglePdfMode());
+  fsBtn.addEventListener('click',openModal);
+  modalClose.addEventListener('click',closeModal);
+  printBtn.addEventListener('click',printResume);
+  modalPrintBtn.addEventListener('click',printResume);
+  copyBtn.addEventListener('click',copyResumeLink);
+  askBtn.addEventListener('click',openPrompt);
+  promptClose.addEventListener('click',closePrompt);
+  promptDownload.addEventListener('click',()=>{downloadResume();closePrompt()});
+  promptFs.addEventListener('click',openModal);
+  promptFlip.addEventListener('click',()=>{closePrompt();scrollToResume();setTimeout(flipPage,350)});
+  promptCopy.addEventListener('click',()=>{copyResumeLink();closePrompt()});
+  promptJump.addEventListener('click',()=>{closePrompt();scrollToResume()});
+
+  modal.addEventListener('click',e=>{if(e.target===modal)closeModal()});
+  promptEl.addEventListener('click',e=>{if(e.target===promptEl)closePrompt()});
+  addEventListener('keydown',e=>{
+    if(e.key==='Escape'){closeModal();closePrompt()}
+  });
+})();

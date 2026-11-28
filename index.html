@@ -17,7 +17,7 @@
 <div class="pre" aria-hidden="true"><i class="t"></i><i class="b"></i><b id="pct">00%</b></div>
 <nav>
   <a href="#top">Santhosh Kumar</a>
-  <div><a href="#work">Work</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#hobbies">Hobbies</a><a href="#contact">Contact</a></div>
+  <div><a href="#work">Work</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#hobbies">Hobbies</a><a href="#resume">Résumé</a><a href="#contact">Contact</a></div>
   <button type="button" class="theme-btn" id="themeBtn" aria-label="Switch to dark mode" aria-pressed="false" title="Toggle dark / light mode">
     <span class="theme-ico" aria-hidden="true">
       <svg class="ico-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v2.5M12 19.5V22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M2 12h2.5M19.5 12H22M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
@@ -292,6 +292,121 @@
   </div>
 </section>
 
+<section class="resume pad" id="resume">
+  <div class="glass-aura aura-a" aria-hidden="true"></div>
+  <div class="glass-aura aura-b" aria-hidden="true"></div>
+  <svg class="deco deco-resume" viewBox="0 0 460 460" aria-hidden="true">
+    <circle class="orb-slow" cx="230" cy="230" r="195" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="10 12"/>
+    <polygon class="geo-float" points="230,65 375,148 375,312 230,395 85,312 85,148" fill="none" stroke="currentColor" stroke-width="1"/>
+  </svg>
+  <div class="sec-head">
+    <h2 class="sec">Live <span>résumé</span></h2>
+    <p class="skills-hint">Flip pages · Expand full screen · Download PDF</p>
+  </div>
+  <div class="resume-glass">
+    <div class="resume-bar">
+      <div class="resume-meta">
+        <span class="resume-badge" id="resumePageBadge">Page 1 / 2</span>
+        <div>
+          <h3>Santhosh_Resume.pdf</h3>
+          <p>Full-Stack Developer · B.Sc. CS (2024–2027) · Orvionar Tech Intern</p>
+        </div>
+      </div>
+      <div class="resume-actions" role="toolbar" aria-label="Résumé options">
+        <button type="button" class="g-btn primary" id="resumeFlipBtn">Flip page (1/2)</button>
+        <button type="button" class="g-btn" id="resumeFsBtn">Full screen</button>
+        <a class="g-btn" href="assets/Santhosh_Resume.pdf" download="Santhosh_Resume.pdf">Download</a>
+        <button type="button" class="g-btn" id="resumeModeBtn">PDF view</button>
+        <a class="g-btn" href="assets/Santhosh_Resume.pdf" target="_blank" rel="noopener">New tab</a>
+        <button type="button" class="g-btn" id="resumePrintBtn">Print</button>
+        <button type="button" class="g-btn" id="resumeCopyBtn">Copy link</button>
+      </div>
+    </div>
+    <p class="resume-feedback" id="resumeFeedback" aria-live="polite"></p>
+
+    <div class="resume-stage" id="resumeStage">
+      <!-- 3D Flip-Book Sheet View -->
+      <div class="resume-book" id="resumeBook">
+        <article class="resume-face face-front" aria-label="Résumé page 1">
+          <header class="rs-head">
+            <div>
+              <h4>SANTHOSH KUMAR C</h4>
+              <p class="rs-role">Full-Stack Developer / Software Developer</p>
+            </div>
+            <p class="rs-links">ft.santhosh06@gmail.com · +91 93455 42791 · Trichy, Tamil Nadu<br>github.com/ftsanthosh06 · linkedin.com/in/santhosh-kumar-24589b335</p>
+          </header>
+          <div class="rs-block">
+            <h5>Professional Summary</h5>
+            <p>Motivated and detail-oriented III B.Sc. Computer Science student with hands-on experience in Full-Stack Development through internship training and academic projects. Skilled in HTML, CSS, JavaScript, React, Python, and MySQL, and experienced in building and deploying Movie-Mate.</p>
+          </div>
+          <div class="rs-block">
+            <h5>Core Competencies</h5>
+            <div class="rs-cols">
+              <div><b>Frontend:</b> HTML, CSS, JavaScript, React</div>
+              <div><b>Languages:</b> Python, Java, OOP, Problem Solving</div>
+              <div><b>Backend &amp; Data:</b> REST APIs, MySQL, SQL</div>
+              <div><b>Tools &amp; Deploy:</b> Git, GitHub, VS Code, Render, Vercel</div>
+            </div>
+          </div>
+          <div class="rs-block">
+            <h5>Education</h5>
+            <div class="rs-item">
+              <div><strong>B.Sc. Computer Science</strong><span>St. Joseph’s College (Autonomous), Tiruchirappalli · CGPA 7.59 / 10</span></div>
+              <em>2024 – 2027</em>
+            </div>
+            <div class="rs-item">
+              <div><strong>Higher Secondary (Grade 12)</strong><span>St. Little Flower Matriculation Higher Secondary School · 76% (CS)</span></div>
+              <em>2023 – 2024</em>
+            </div>
+          </div>
+          <footer class="rs-foot"><span>Page 1 of 2</span><button type="button" class="rs-corner" data-flip>Flip to page 2 →</button></footer>
+        </article>
+
+        <article class="resume-face face-back" aria-label="Résumé page 2">
+          <header class="rs-head">
+            <div>
+              <h4>SANTHOSH KUMAR C</h4>
+              <p class="rs-role">Experience · Projects · Certifications</p>
+            </div>
+            <p class="rs-links">Orvionar Tech Internship · Movie-Mate Live Build</p>
+          </header>
+          <div class="rs-block">
+            <h5>Professional Experience</h5>
+            <div class="rs-item">
+              <div><strong>Full-Stack Development Intern — Orvionar Tech</strong></div>
+              <em>Jun – Aug 2026</em>
+            </div>
+            <ul>
+              <li>Built Movie-Mate, a full-stack movie rating &amp; review web application.</li>
+              <li>Worked on front-end UI, back-end integration, React components, REST APIs, and MySQL database management.</li>
+              <li>Used Git &amp; GitHub for version control and deployed live on Render and Vercel.</li>
+              <li>Applied debugging, testing, and problem-solving throughout development.</li>
+            </ul>
+          </div>
+          <div class="rs-block">
+            <h5>Selected Project — Movie-Mate</h5>
+            <ul>
+              <li>Enables users to sign in, explore movies, rate by viewing experience, and write reviews.</li>
+              <li>Calculates average movie ratings, supports search &amp; filtering, and serves tailored recommendations.</li>
+              <li>Includes an admin dashboard for user, movie, and review counts plus account moderation.</li>
+            </ul>
+          </div>
+          <div class="rs-block">
+            <h5>Certifications &amp; Additional Info</h5>
+            <p><strong>Full Stack Development Certification</strong> — Orvionar Tech (2026) · <strong>Languages:</strong> English, Tamil · <strong>Open to:</strong> Trichy · Chennai · Remote · Hybrid</p>
+          </div>
+          <footer class="rs-foot"><span>Page 2 of 2</span><button type="button" class="rs-corner" data-flip>← Flip to page 1</button></footer>
+        </article>
+      </div>
+
+      <!-- Raw PDF Embed View (toggled via PDF view button) -->
+      <div class="resume-pdf-wrap" id="resumePdfWrap" hidden>
+        <iframe class="resume-frame" id="resumeFrame" data-src="assets/Santhosh_Resume.pdf#toolbar=0&amp;navpanes=0&amp;view=FitH" title="Santhosh Kumar C Résumé PDF"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="contact pad" id="contact">
   <svg class="deco deco-contact" viewBox="0 0 560 560" aria-hidden="true">
     <circle class="orb-slow" cx="280" cy="280" r="240" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="12 14"/>
@@ -304,10 +419,52 @@
     <span class="mag"><a class="btn p" href="mailto:ft.santhosh06@gmail.com">Email me</a></span>
     <span class="mag"><a class="btn" href="https://github.com/ftsanthosh06" target="_blank" rel="noopener">GitHub</a></span>
     <span class="mag"><a class="btn" href="https://www.linkedin.com/in/santhosh-kumar-24589b335" target="_blank" rel="noopener">LinkedIn</a></span>
-    <span class="mag" data-dl><a class="btn" href="assets/Santhosh_Resume.pdf" download>Résumé</a></span>
+    <span class="mag" data-dl><button type="button" class="btn" id="resumeAskBtn">Résumé</button></span>
   </div>
 </section>
 <footer><span>© 2026 Santhosh Kumar C</span><span>Tiruchirappalli, Tamil Nadu</span></footer>
+
+<!-- Glassmorphism Résumé Fullscreen Modal -->
+<div class="g-modal" id="resumeModal" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-label="Full screen résumé viewer">
+  <div class="g-modal-shell">
+    <div class="g-modal-bar">
+      <div class="g-modal-title">
+        <strong>Santhosh_Resume.pdf</strong>
+        <span class="resume-badge" id="modalPageBadge">Page 1 / 2</span>
+      </div>
+      <div class="resume-actions">
+        <button type="button" class="g-btn primary" id="modalFlipBtn">Flip page</button>
+        <button type="button" class="g-btn" id="modalModeBtn">PDF view</button>
+        <a class="g-btn" href="assets/Santhosh_Resume.pdf" download="Santhosh_Resume.pdf">Download</a>
+        <a class="g-btn" href="assets/Santhosh_Resume.pdf" target="_blank" rel="noopener">New tab</a>
+        <button type="button" class="g-btn" id="modalPrintBtn">Print</button>
+        <button type="button" class="g-btn close-btn" id="resumeModalClose">Close</button>
+      </div>
+    </div>
+    <div class="g-modal-body" id="modalBody">
+      <div class="resume-stage modal-stage" id="modalStage"></div>
+      <iframe class="g-modal-frame" id="resumeModalFrame" hidden title="Santhosh Kumar C Résumé Full Screen PDF"></iframe>
+    </div>
+  </div>
+</div>
+
+<!-- Glassmorphism Résumé Options Prompt -->
+<div class="g-modal g-prompt" id="resumePrompt" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="promptTitle">
+  <div class="g-prompt-card">
+    <span class="resume-badge">Santhosh_Resume.pdf</span>
+    <h3 id="promptTitle">What would you like to do?</h3>
+    <p>Inspect the résumé full screen, flip pages, download a PDF copy, or open it in a new tab.</p>
+    <div class="g-prompt-grid">
+      <button type="button" class="g-btn primary" id="promptDownload">Download PDF</button>
+      <button type="button" class="g-btn" id="promptFullscreen">Open full screen</button>
+      <button type="button" class="g-btn" id="promptFlip">Flip pages (1 ↔ 2)</button>
+      <a class="g-btn" href="assets/Santhosh_Resume.pdf" target="_blank" rel="noopener" id="promptTab">Open in new tab</a>
+      <button type="button" class="g-btn" id="promptCopy">Copy link</button>
+      <button type="button" class="g-btn" id="promptJump">Scroll to preview</button>
+    </div>
+    <button type="button" class="g-btn close-btn g-prompt-close" id="promptClose">Close</button>
+  </div>
+</div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="js/main.js"></script>
