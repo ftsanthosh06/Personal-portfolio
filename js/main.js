@@ -3,6 +3,22 @@ gsap.registerPlugin(ScrollTrigger);
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
 
+/* dark & light theme toggle */
+const root=document.documentElement,themeBtn=document.getElementById('themeBtn'),themeTxt=themeBtn.querySelector('.theme-txt');
+function applyTheme(t,save){
+  root.setAttribute('data-theme',t);
+  const dark=t==='dark';
+  themeBtn.setAttribute('aria-pressed',String(dark));
+  themeBtn.setAttribute('aria-label',dark?'Switch to light mode':'Switch to dark mode');
+  themeTxt.textContent=dark?'Light':'Dark';
+  if(save){try{localStorage.setItem('theme',t)}catch(e){}}
+}
+applyTheme(root.getAttribute('data-theme')==='dark'?'dark':'light',false);
+themeBtn.addEventListener('click',()=>applyTheme(root.getAttribute('data-theme')==='dark'?'light':'dark',true));
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',e=>{
+  try{if(!localStorage.getItem('theme'))applyTheme(e.matches?'dark':'light',false)}catch(err){}
+});
+
 /* split hero title */
 const title=document.getElementById('title');
 title.querySelectorAll('.ln').forEach(l=>{l.innerHTML=[...l.textContent].map(c=>`<span class="ch" aria-hidden="true"><span>${c===' '?'&nbsp;':c}</span></span>`).join('')});
@@ -136,6 +152,62 @@ document.querySelectorAll('.skill-btn').forEach(btn=>{
   });
 });
 
+/* hobbies: interactive AirPods music vibe + soft Web Audio ambient chord */
+const musicCard=document.querySelector('.hobby-music'),musicBtn=musicCard.querySelector('.music-toggle'),musicStatus=document.getElementById('musicStatus');
+let audioCtx=null,beatTimer=null;
+function playSoftChord(){
+  if(!audioCtx)return;
+  const now=audioCtx.currentTime,freqs=[220,277.18,329.63,415.3];
+  freqs.forEach((f,idx)=>{
+    const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();
+    osc.type='sine';osc.frequency.setValueAtTime(f,now);
+    gain.gain.setValueAtTime(.0001,now);
+    gain.gain.exponentialRampToValueAtTime(.018,now+.25+idx*.04);
+    gain.gain.exponentialRampToValueAtTime(.0001,now+1.8);
+    osc.connect(gain);gain.connect(audioCtx.destination);
+    osc.start(now+idx*.04);osc.stop(now+1.85);
+  });
+}
+function stopAudio(){if(beatTimer){clearInterval(beatTimer);beatTimer=null}}
+musicBtn.addEventListener('click',()=>{
+  const playing=musicCard.classList.toggle('is-playing');
+  musicBtn.setAttribute('aria-pressed',String(playing));
+  musicBtn.textContent=playing?'Pause focus beat':'Play focus beat';
+  musicStatus.textContent=playing?'Playing · AirPods connected':'Paused · Tap to tune in';
+  if(playing){
+    try{
+      const Ctx=window.AudioContext||window.webkitAudioContext;
+      if(Ctx){
+        if(!audioCtx)audioCtx=new Ctx();
+        if(audioCtx.state==='suspended')audioCtx.resume();
+        playSoftChord();
+        beatTimer=setInterval(playSoftChord,2200);
+      }
+    }catch(e){}
+  }else{stopAudio()}
+});
+
+/* hobbies: interactive mini chessboard move sequence */
+const chessMoves=[
+  {label:'Start · White to play',wp:[1,3],bp:[1,0],wn:[3,3]},
+  {label:'1. e4 · King’s Pawn',wp:[1,2],bp:[1,0],wn:[3,3]},
+  {label:'1... e5 · Classical reply',wp:[1,2],bp:[1,1],wn:[3,3]},
+  {label:'2. Nf3 · Knight develops',wp:[1,2],bp:[1,1],wn:[2,1]}
+];
+let moveIdx=0;
+const chessBtn=document.getElementById('chessBtn'),chessBoard=document.getElementById('chessBoard'),chessStatus=document.getElementById('chessStatus');
+const pWp=document.getElementById('pieceWp'),pBp=document.getElementById('pieceBp'),pWn=document.getElementById('pieceWn');
+function stepChess(){
+  moveIdx=(moveIdx+1)%chessMoves.length;
+  const st=chessMoves[moveIdx];
+  pWp.style.setProperty('--cx',st.wp[0]);pWp.style.setProperty('--cy',st.wp[1]);
+  pBp.style.setProperty('--cx',st.bp[0]);pBp.style.setProperty('--cy',st.bp[1]);
+  pWn.style.setProperty('--cx',st.wn[0]);pWn.style.setProperty('--cy',st.wn[1]);
+  chessStatus.textContent=st.label;
+}
+chessBtn.addEventListener('click',stepChess);
+chessBoard.addEventListener('click',stepChess);
+
 /* laptop zoom intro */
 const lap=document.querySelector('.lap'),disp=lap.querySelector('.disp');
 const oy=()=>(disp.offsetTop+disp.offsetHeight/2)/lap.offsetHeight*100;
@@ -188,6 +260,7 @@ if(!reduce){
 
   gsap.to('.deco-exp',{rotation:65,y:50,ease:'none',scrollTrigger:{trigger:'.exp',start:'top bottom',end:'bottom top',scrub:1}});
   gsap.to('.deco-skills',{rotation:-50,y:-40,ease:'none',scrollTrigger:{trigger:'.skills',start:'top bottom',end:'bottom top',scrub:1}});
+  gsap.to('.deco-hobbies',{rotation:45,y:40,ease:'none',scrollTrigger:{trigger:'.hobbies',start:'top bottom',end:'bottom top',scrub:1}});
   gsap.to('.deco-contact',{scale:1.12,ease:'none',scrollTrigger:{trigger:'.contact',start:'top bottom',end:'bottom top',scrub:1}});
 
   gsap.utils.toArray('.row').forEach(row=>{
@@ -196,6 +269,9 @@ if(!reduce){
   });
   gsap.utils.toArray('.skill').forEach((card,i)=>{
     gsap.from(card,{y:48,opacity:0,duration:.85,delay:i*.08,ease:'expo.out',clearProps:'transform',scrollTrigger:{trigger:'.skills .grid',start:'top 86%'}});
+  });
+  gsap.utils.toArray('.hobby-card').forEach((card,i)=>{
+    gsap.from(card,{y:48,opacity:0,duration:.85,delay:i*.12,ease:'expo.out',clearProps:'transform',scrollTrigger:{trigger:'.hobby-grid',start:'top 86%'}});
   });
   gsap.from('.contact h2,.contact .pref,.contact .links',{y:40,opacity:0,stagger:.12,duration:.9,ease:'expo.out',scrollTrigger:{trigger:'.contact',start:'top 82%'}});
 }

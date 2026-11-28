@@ -1,9 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Santhosh Kumar C — Full-stack developer</title>
+<script>(function(){try{var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Barlow+Condensed:wght@400;500;600&display=swap" rel="stylesheet">
@@ -14,7 +15,15 @@
 <div class="curtain" aria-hidden="true"><div class="curtain-gold"></div><div class="curtain-bg"><span class="curtain-label"></span></div></div>
 <div class="dot"></div><div class="badge"><span>EXPLORE</span></div>
 <div class="pre" aria-hidden="true"><i class="t"></i><i class="b"></i><b id="pct">00%</b></div>
-<nav><a href="#top">Santhosh Kumar</a><div><a href="#work">Work</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div></nav>
+<nav>
+  <a href="#top">Santhosh Kumar</a>
+  <div><a href="#work">Work</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#hobbies">Hobbies</a><a href="#contact">Contact</a></div>
+  <button type="button" class="theme-btn" id="themeBtn" aria-label="Switch color theme" aria-pressed="false">
+    <svg class="ico-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v2.5M12 19.5V22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M2 12h2.5M19.5 12H22M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    <svg class="ico-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 14.4A8.5 8.5 0 0 1 9.6 3.8a8.5 8.5 0 1 0 10.6 10.6Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+    <span class="theme-txt">Dark</span>
+  </button>
+</nav>
 
 <header class="intro" id="top">
   <div class="lap">
@@ -181,6 +190,101 @@
     </div>
   </div>
   <p class="soft">Communication · Teamwork · Adaptability · Time management</p>
+</section>
+
+<section class="hobbies pad" id="hobbies">
+  <svg class="deco deco-hobbies" viewBox="0 0 460 460" aria-hidden="true">
+    <circle class="orb-slow" cx="230" cy="230" r="195" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="10 12"/>
+    <circle class="orb-rev" cx="230" cy="230" r="135" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="4 10"/>
+    <rect class="geo-float" x="155" y="155" width="150" height="150" fill="none" stroke="currentColor" stroke-width="1"/>
+  </svg>
+  <div class="sec-head">
+    <h2 class="sec">Beyond <span>code</span></h2>
+    <p class="skills-hint">AirPods rhythm &amp; chessboard strategy</p>
+  </div>
+  <div class="hobby-grid">
+    <article class="hobby-card hobby-music">
+      <div class="hobby-top">
+        <span class="hobby-idx">01</span>
+        <div><h3>Listening to music</h3><p class="hobby-sub">AirPods · Focus &amp; Lo-fi flow</p></div>
+      </div>
+      <div class="music-stage">
+        <svg class="airpods-svg" viewBox="0 0 320 190" aria-hidden="true">
+          <!-- acoustic soundwaves -->
+          <path class="wave w1" d="M58 60c-16 14-16 42 0 56" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+          <path class="wave w2" d="M44 48c-22 22-22 60 0 82" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          <path class="wave w1" d="M262 60c16 14 16 42 0 56" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+          <path class="wave w2" d="M276 48c22 22 22 60 0 82" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          <!-- AirPods charging case -->
+          <g class="pod-case">
+            <rect x="116" y="66" width="88" height="92" rx="22" class="pod-shell"/>
+            <path d="M116 94h88" class="pod-seam"/>
+            <rect x="148" y="88" width="24" height="5" rx="2.5" class="pod-hinge"/>
+            <circle cx="160" cy="112" r="3.5" class="pod-led"/>
+          </g>
+          <!-- left AirPod -->
+          <g class="pod pod-l">
+            <rect x="82" y="54" width="11" height="74" rx="5.5" class="pod-shell"/>
+            <ellipse cx="82" cy="56" rx="18" ry="15" class="pod-shell"/>
+            <ellipse cx="70" cy="56" rx="4" ry="7" class="pod-mesh"/>
+            <rect x="85" y="122" width="5" height="6" rx="2" class="pod-tip"/>
+          </g>
+          <!-- right AirPod -->
+          <g class="pod pod-r">
+            <rect x="227" y="54" width="11" height="74" rx="5.5" class="pod-shell"/>
+            <ellipse cx="238" cy="56" rx="18" ry="15" class="pod-shell"/>
+            <ellipse cx="250" cy="56" rx="4" ry="7" class="pod-mesh"/>
+            <rect x="230" y="122" width="5" height="6" rx="2" class="pod-tip"/>
+          </g>
+          <!-- floating notes -->
+          <text class="note n1" x="108" y="42">♪</text>
+          <text class="note n2" x="202" y="38">♫</text>
+        </svg>
+        <div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+      <div class="hobby-bar">
+        <button type="button" class="hobby-btn music-toggle" aria-pressed="false">Play focus beat</button>
+        <span class="hobby-status" id="musicStatus">Paused · Tap to tune in</span>
+      </div>
+      <p class="hobby-copy">Music keeps me locked into flow while coding, debugging full-stack builds, and unwinding after long sessions.</p>
+    </article>
+
+    <article class="hobby-card hobby-chess">
+      <div class="hobby-top">
+        <span class="hobby-idx">02</span>
+        <div><h3>Playing chess</h3><p class="hobby-sub">Tactics · Pattern recognition</p></div>
+      </div>
+      <div class="chess-stage">
+        <div class="chess-board" id="chessBoard" role="group" aria-label="Interactive mini chessboard">
+          <div class="sq l"></div><div class="sq d"></div><div class="sq l"></div><div class="sq d"></div>
+          <div class="sq d"></div><div class="sq l"></div><div class="sq d"></div><div class="sq l"></div>
+          <div class="sq l"></div><div class="sq d"></div><div class="sq l"></div><div class="sq d"></div>
+          <div class="sq d"></div><div class="sq l"></div><div class="sq d"></div><div class="sq l"></div>
+          <!-- black king (top-right) -->
+          <div class="piece p-bk" style="--cx:2;--cy:0" aria-hidden="true">
+            <svg viewBox="0 0 36 36"><path d="M18 4v6M15 7h6M11 16c0-4 3-6 7-6s7 2 7 6l-2 9H13l-2-9Zm-1 12h16v3H10v-3Z" fill="currentColor"/></svg>
+          </div>
+          <!-- black pawn (moves e7->e5) -->
+          <div class="piece p-bp" id="pieceBp" style="--cx:1;--cy:0" aria-hidden="true">
+            <svg viewBox="0 0 36 36"><circle cx="18" cy="11" r="4.5" fill="currentColor"/><path d="M14 16h8l2 10H12l2-10Zm-3 12h14v3H11v-3Z" fill="currentColor"/></svg>
+          </div>
+          <!-- white knight (moves Ng1->f3) -->
+          <div class="piece p-wn" id="pieceWn" style="--cx:3;--cy:3" aria-hidden="true">
+            <svg viewBox="0 0 36 36"><path d="M23 26H12l1-5 4-4-4-1-2-3 4-5 3-2 1 2c4 1 7 5 7 10 0 3-1 6-3 8Zm-13 2h16v3H10v-3Z" fill="currentColor" stroke="var(--chess-stroke)" stroke-width="1.2"/></svg>
+          </div>
+          <!-- white pawn (moves e2->e4) -->
+          <div class="piece p-wp" id="pieceWp" style="--cx:1;--cy:3" aria-hidden="true">
+            <svg viewBox="0 0 36 36"><circle cx="18" cy="11" r="4.5" fill="currentColor" stroke="var(--chess-stroke)" stroke-width="1.2"/><path d="M14 16h8l2 10H12l2-10Zm-3 12h14v3H11v-3Z" fill="currentColor" stroke="var(--chess-stroke)" stroke-width="1.2"/></svg>
+          </div>
+        </div>
+      </div>
+      <div class="hobby-bar">
+        <button type="button" class="hobby-btn chess-step" id="chessBtn">Next move</button>
+        <span class="hobby-status" id="chessStatus">Start · White to play</span>
+      </div>
+      <p class="hobby-copy">Chess trains patience, calculation, and thinking several moves ahead—the same discipline I apply to debugging and system design.</p>
+    </article>
+  </div>
 </section>
 
 <section class="contact pad" id="contact">
