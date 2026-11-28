@@ -90,6 +90,39 @@ if(fine){
   });
 }
 
+/* curtain wipe navigation transition */
+const curtain=document.querySelector('.curtain'),cGold=curtain.querySelector('.curtain-gold'),cBg=curtain.querySelector('.curtain-bg'),cLabel=curtain.querySelector('.curtain-label');
+gsap.set([cGold,cBg],{y:0,yPercent:101});
+let wiping=false;
+document.querySelectorAll('nav a[href^="#"]').forEach(link=>{
+  link.addEventListener('click',e=>{
+    const href=link.getAttribute('href'),target=document.querySelector(href);
+    if(!target)return;
+    e.preventDefault();
+    const jump=()=>{
+      const anchor=target.parentElement&&target.parentElement.classList.contains('pin-spacer')?target.parentElement:target;
+      const y=href==='#top'?0:anchor.getBoundingClientRect().top+window.scrollY;
+      window.scrollTo(0,y);
+      ScrollTrigger.update();
+    };
+    if(reduce){jump();return}
+    if(wiping)return;
+    wiping=true;
+    curtain.style.pointerEvents='auto';
+    cLabel.textContent=href==='#top'?'Santhosh':link.textContent.trim();
+    gsap.set([cGold,cBg],{y:0,yPercent:101});
+    gsap.set(cLabel,{yPercent:35,opacity:0});
+    gsap.timeline({onComplete:()=>{wiping=false;curtain.style.pointerEvents='none';ScrollTrigger.refresh()}})
+     .to(cGold,{yPercent:0,duration:.36,ease:'expo.inOut'})
+     .to(cBg,{yPercent:0,duration:.42,ease:'expo.inOut'},'-=.3')
+     .to(cLabel,{yPercent:0,opacity:1,duration:.24,ease:'power2.out'},'-=.18')
+     .add(jump)
+     .to(cLabel,{yPercent:-25,opacity:0,duration:.2,ease:'power2.in'},'+=.08')
+     .to(cBg,{yPercent:-101,duration:.46,ease:'expo.inOut'},'-=.08')
+     .to(cGold,{yPercent:-101,duration:.4,ease:'expo.inOut'},'-=.36');
+  });
+});
+
 /* interactive toolkit list: press each skill to view project work */
 document.querySelectorAll('.skill-btn').forEach(btn=>{
   const li=btn.closest('li'),desc=li.querySelector('.skill-desc-inner p');
@@ -162,7 +195,7 @@ if(!reduce){
     gsap.from(row,{y:44,opacity:0,duration:.85,ease:'expo.out',scrollTrigger:{trigger:row,start:'top 90%'}});
   });
   gsap.utils.toArray('.skill').forEach((card,i)=>{
-    gsap.from(card,{y:48,opacity:0,duration:.85,delay:i*.08,ease:'expo.out',scrollTrigger:{trigger:'.skills .grid',start:'top 86%'}});
+    gsap.from(card,{y:48,opacity:0,duration:.85,delay:i*.08,ease:'expo.out',clearProps:'transform',scrollTrigger:{trigger:'.skills .grid',start:'top 86%'}});
   });
   gsap.from('.contact h2,.contact .pref,.contact .links',{y:40,opacity:0,stagger:.12,duration:.9,ease:'expo.out',scrollTrigger:{trigger:'.contact',start:'top 82%'}});
 }
