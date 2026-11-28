@@ -32,21 +32,26 @@
     <circle class="orb-rev" cx="350" cy="350" r="220" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="4 10"/>
   </svg>
   <div class="lap">
-    <div class="lid"><div class="disp">
-      <canvas id="fx" aria-hidden="true"></canvas>
-      <div class="l1">
-        <div class="bar"><i></i><i></i><i></i><span>santhosh.dev</span></div>
-        <h1 id="title" aria-label="Santhosh"><span class="ln">Santhosh</span></h1>
-        <p class="msg" id="msg"></p>
+    <div class="lid">
+      <span class="cam" aria-hidden="true"></span>
+      <div class="disp">
+        <canvas id="fx" aria-hidden="true"></canvas>
+        <div class="l1">
+          <div class="bar"><i></i><i></i><i></i><span>santhosh.dev</span></div>
+          <h1 id="title" aria-label="Santhosh"><span class="ln">Santhosh</span></h1>
+          <p class="msg" id="msg"></p>
+        </div>
       </div>
-      <div class="l2">
-        <h2>Full-stack developer</h2>
-        <p>III B.Sc. Computer Science student with hands-on full-stack experience from internship training and academic projects. I build with HTML, CSS, JavaScript, React and MySQL, and I deployed Movie-Mate, a movie rating and review app.</p>
-        <ul><li>React</li><li>JavaScript</li><li>Python</li><li>MySQL</li><li>Git</li></ul>
-        <div class="facts"><span>Trichy, Tamil Nadu</span><span>Trichy · Chennai · Remote · Hybrid</span></div>
-      </div>
-    </div></div>
-    <div class="base"></div>
+    </div>
+    <div class="base"><span class="notch" aria-hidden="true"></span></div>
+  </div>
+  <div class="l2">
+    <div class="l2-inner">
+      <h2>Full-stack developer</h2>
+      <p>III B.Sc. Computer Science student with hands-on full-stack experience from internship training and academic projects. I build with HTML, CSS, JavaScript, React and MySQL, and I deployed Movie-Mate, a movie rating and review app.</p>
+      <ul><li>React</li><li>JavaScript</li><li>Python</li><li>MySQL</li><li>Git</li></ul>
+      <div class="facts"><span>Trichy, Tamil Nadu</span><span>Trichy · Chennai · Remote · Hybrid</span></div>
+    </div>
   </div>
   <div class="hint"><span>Scroll to step inside</span><i class="hint-line" aria-hidden="true"></i></div>
 </header>
@@ -113,19 +118,19 @@
       <h3><span>01</span>Frontend</h3>
       <ul class="skill-list">
         <li>
-          <button type="button" class="skill-btn" aria-expanded="false"><span>HTML</span><i aria-hidden="true">+</i></button>
+          <button type="button" class="skill-btn" aria-expanded="false"><span>HTML</span><svg class="skill-eye" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle class="eye-pupil" cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
           <div class="skill-desc"><div class="skill-desc-inner"><p>Structured semantic layouts, accessible forms, and clean section markup across Movie-Mate’s pages and this portfolio site.</p></div></div>
         </li>
         <li>
-          <button type="button" class="skill-btn" aria-expanded="false"><span>CSS</span><i aria-hidden="true">+</i></button>
+          <button type="button" class="skill-btn" aria-expanded="false"><span>CSS</span><svg class="skill-eye" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle class="eye-pupil" cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
           <div class="skill-desc"><div class="skill-desc-inner"><p>Crafted responsive grids, dark/light color palettes, custom cursor styling, and smooth transitions for Movie-Mate and this portfolio.</p></div></div>
         </li>
         <li>
-          <button type="button" class="skill-btn" aria-expanded="false"><span>JavaScript</span><i aria-hidden="true">+</i></button>
+          <button type="button" class="skill-btn" aria-expanded="false"><span>JavaScript</span><svg class="skill-eye" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle class="eye-pupil" cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
           <div class="skill-desc"><div class="skill-desc-inner"><p>Built interactive UI behavior, client-side validation, canvas motion, and GSAP scroll animations across web projects.</p></div></div>
         </li>
         <li>
-          <button type="button" class="skill-btn" aria-expanded="false"><span>React</span><i aria-hidden="true">+</i></button>
+          <button type="button" class="skill-btn" aria-expanded="false"><span>React</span><svg class="skill-eye" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle class="eye-pupil" cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
           <div class="skill-desc"><div class="skill-desc-inner"><p>Developed Movie-Mate’s component-driven frontend, including movie discovery, search/filter, ratings, reviews, and the admin dashboard.</p></div></div>
         </li>
       </ul>
@@ -134,19 +139,19 @@
       <h3><span>02</span>Languages</h3>
       <ul class="skill-list">
         <li>
-          <button type="button" class="skill-btn" aria-expanded="false"><span>Python</span><i aria-hidden="true">+</i></button>
+          <button type="button" class="skill-btn" aria-expanded="false"><span>Python</span><svg class="skill-eye" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle class="eye-pupil" cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
           <div class="skill-desc"><div class="skill-desc-inner"><p>Powered Movie-Mate’s Flask backend logic and API handlers, alongside academic coursework in Data Analytics and DBMS.</p></div></div>
         </li>
         <li>
-          <button type="button" class="skill-btn" aria-expanded="false"><span>Java</span><i aria-hidden="true">+</i></button>
+          <button type="button" class="skill-btn" aria-expanded="false"><span>Java</span><svg class="skill-eye" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle class="eye-pupil" cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
           <div class="skill-desc"><div class="skill-desc-inner"><p>Implemented object-oriented programs and foundational data structure solutions throughout Computer Science coursework.</p></div></div>
         </li>
         <li>
-          <button type="button" class="skill-btn" aria-expanded="false"><span>OOP</span><i aria-hidden="true">+</i></button>
+          <button type="button" class="skill-btn" aria-expanded="false"><span>OOP</span><svg class="skill-eye" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle class="eye-pupil" cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
           <div class="skill-desc"><div class="skill-desc-inner"><p>Structured reusable backend modules and application models using encapsulation and clean separation of concerns.</p></div></div>
         </li>
         <li>
-          <button type="button" class="skill-btn" aria-expanded="false"><span>Problem solving</span><i aria-hidden="true">+</i></button>
+          <button type="button" class="skill-btn" aria-expanded="false"><span>Problem solving</span><svg class="skill-eye" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle class="eye-pupil" cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
           <div class="skill-desc"><div class="skill-desc-inner"><p>Debugged full-stack API/database integration issues and handled edge cases in Movie-Mate’s rating averages and user roles.</p></div></div>
         </li>
       </ul>
@@ -155,15 +160,15 @@
       <h3><span>03</span>Backend &amp; data</h3>
       <ul class="skill-list">
         <li>
-          <button type="button" class="skill-btn" aria-expanded="false"><span>REST APIs</span><i aria-hidden="true">+</i></button>
+          <button type="button" class="skill-btn" aria-expanded="false"><span>REST APIs</span><svg class="skill-eye" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle class="eye-pupil" cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
           <div class="skill-desc"><div class="skill-desc-inner"><p>Connected Movie-Mate’s React frontend to Flask endpoints for sign-in, movie search, review submission, and admin management.</p></div></div>
         </li>
         <li>
-          <button type="button" class="skill-btn" aria-expanded="false"><span>MySQL</span><i aria-hidden="true">+</i></button>
+          <button type="button" class="skill-btn" aria-expanded="false"><span>MySQL</span><svg class="skill-eye" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle class="eye-pupil" cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
           <div class="skill-desc"><div class="skill-desc-inner"><p>Designed relational schemas for users, movies, and reviews to store and serve Movie-Mate’s live application data.</p></div></div>
         </li>
         <li>
-          <button type="button" class="skill-btn" aria-expanded="false"><span>SQL</span><i aria-hidden="true">+</i></button>
+          <button type="button" class="skill-btn" aria-expanded="false"><span>SQL</span><svg class="skill-eye" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle class="eye-pupil" cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
           <div class="skill-desc"><div class="skill-desc-inner"><p>Wrote queries for filtering movies, calculating average ratings, counting dashboard totals, and updating user permissions.</p></div></div>
         </li>
       </ul>
@@ -172,23 +177,23 @@
       <h3><span>04</span>Tools &amp; deploy</h3>
       <ul class="skill-list">
         <li>
-          <button type="button" class="skill-btn" aria-expanded="false"><span>Git</span><i aria-hidden="true">+</i></button>
+          <button type="button" class="skill-btn" aria-expanded="false"><span>Git</span><svg class="skill-eye" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle class="eye-pupil" cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
           <div class="skill-desc"><div class="skill-desc-inner"><p>Managed commits, tracked changes cleanly, and maintained version history during Movie-Mate development and this portfolio.</p></div></div>
         </li>
         <li>
-          <button type="button" class="skill-btn" aria-expanded="false"><span>GitHub</span><i aria-hidden="true">+</i></button>
+          <button type="button" class="skill-btn" aria-expanded="false"><span>GitHub</span><svg class="skill-eye" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle class="eye-pupil" cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
           <div class="skill-desc"><div class="skill-desc-inner"><p>Hosted full-stack project repositories, collaborated on internship codebases, and wired branches for automated deployment.</p></div></div>
         </li>
         <li>
-          <button type="button" class="skill-btn" aria-expanded="false"><span>VS Code</span><i aria-hidden="true">+</i></button>
+          <button type="button" class="skill-btn" aria-expanded="false"><span>VS Code</span><svg class="skill-eye" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle class="eye-pupil" cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
           <div class="skill-desc"><div class="skill-desc-inner"><p>Primary development environment for building, debugging, and testing frontend UI, Python APIs, and static sites.</p></div></div>
         </li>
         <li>
-          <button type="button" class="skill-btn" aria-expanded="false"><span>Render</span><i aria-hidden="true">+</i></button>
+          <button type="button" class="skill-btn" aria-expanded="false"><span>Render</span><svg class="skill-eye" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle class="eye-pupil" cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
           <div class="skill-desc"><div class="skill-desc-inner"><p>Deployed Movie-Mate’s backend services and this static portfolio site with automated builds directly from GitHub.</p></div></div>
         </li>
         <li>
-          <button type="button" class="skill-btn" aria-expanded="false"><span>Vercel</span><i aria-hidden="true">+</i></button>
+          <button type="button" class="skill-btn" aria-expanded="false"><span>Vercel</span><svg class="skill-eye" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle class="eye-pupil" cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
           <div class="skill-desc"><div class="skill-desc-inner"><p>Deployed and hosted Movie-Mate’s React frontend for fast production delivery and live user access.</p></div></div>
         </li>
       </ul>
