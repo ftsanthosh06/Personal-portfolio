@@ -81,26 +81,38 @@
     <circle class="orb-rev" cx="300" cy="300" r="170" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="4 10"/>
     <polygon class="geo-float" points="300,75 495,187 495,413 300,525 105,413 105,187" fill="none" stroke="currentColor" stroke-width="1"/>
   </svg>
-  <div class="track">
-    <div class="head"><h2>Selected work</h2><p>Scroll sideways through Movie-Mate.</p></div>
-    <article class="panel w1" data-explore>
-      <div class="vis"><img src="images/moviemate-login.jpg" alt="Movie-Mate sign-in screen" loading="lazy"><div class="mask"></div></div>
-      <div class="meta"><h3>Movie-Mate</h3><span>React · Flask · MySQL</span></div>
-      <p>A movie rating and review platform where people explore movies, rate them and write reviews. Sign in with a username or Google. Built during my internship at Orvionar Tech and deployed on Render and Vercel.</p>
-    </article>
-    <article class="panel w2" data-explore>
-      <div class="vis"><img src="images/moviemate-admin.jpg" alt="Movie-Mate admin dashboard with user, movie and review counts" loading="lazy"><div class="mask"></div></div>
-      <div class="meta"><h3>Admin dashboard</h3><span>Users · Movies · Reviews</span></div>
-      <p>Admins see user, movie and review counts at a glance, and can promote users, reset passwords or remove accounts.</p>
-    </article>
-    <article class="panel w3" data-explore>
-      <div class="feat">
-        <div><b>01</b><span><h4>Ratings &amp; reviews</h4><p>Rate by viewing experience and write reviews. Average ratings are calculated for every movie.</p></span></div>
-        <div><b>02</b><span><h4>Search &amp; filter</h4><p>Find movies faster with search and filtering.</p></span></div>
-        <div><b>03</b><span><h4>Recommendations</h4><p>Suggestions based on ratings and user preferences.</p></span></div>
+  <div class="work-wrap pad">
+    <div class="work-head">
+      <div class="head"><h2>Selected work</h2><p>Scroll to unstack Movie-Mate cards.</p></div>
+      <div class="stack-nav">
+        <span class="work-count" id="workCount">01 / 03</span>
+        <div class="stack-pills" role="tablist" aria-label="Project stack cards">
+          <button type="button" class="stack-pill is-active" data-card="0">01 Sign-In</button>
+          <button type="button" class="stack-pill" data-card="1">02 Admin</button>
+          <button type="button" class="stack-pill" data-card="2">03 Features</button>
+        </div>
       </div>
-      <div class="meta"><h3>What it does</h3><span>Community-driven discovery</span></div>
-    </article>
+    </div>
+    <div class="stack" id="workStack">
+      <article class="panel w1" data-explore>
+        <div class="vis"><img src="images/moviemate-login.jpg" alt="Movie-Mate sign-in screen" loading="lazy"><div class="mask"></div></div>
+        <div class="meta"><h3>Movie-Mate</h3><span>React · Flask · MySQL</span></div>
+        <p>A movie rating and review platform where people explore movies, rate them and write reviews. Sign in with a username or Google. Built during my internship at Orvionar Tech and deployed on Render and Vercel.</p>
+      </article>
+      <article class="panel w2" data-explore>
+        <div class="vis"><img src="images/moviemate-admin.jpg" alt="Movie-Mate admin dashboard with user, movie and review counts" loading="lazy"><div class="mask"></div></div>
+        <div class="meta"><h3>Admin dashboard</h3><span>Users · Movies · Reviews</span></div>
+        <p>Admins see user, movie and review counts at a glance, and can promote users, reset passwords or remove accounts.</p>
+      </article>
+      <article class="panel w3" data-explore>
+        <div class="feat">
+          <div><b>01</b><span><h4>Ratings &amp; reviews</h4><p>Rate by viewing experience and write reviews. Average ratings are calculated for every movie.</p></span></div>
+          <div><b>02</b><span><h4>Search &amp; filter</h4><p>Find movies faster with search and filtering.</p></span></div>
+          <div><b>03</b><span><h4>Recommendations</h4><p>Suggestions based on ratings and user preferences.</p></span></div>
+        </div>
+        <div class="meta"><h3>What it does</h3><span>Community-driven discovery</span></div>
+      </article>
+    </div>
   </div>
 </section>
 
@@ -419,10 +431,19 @@
 </section>
 
 <section class="contact pad" id="contact">
-  <svg class="deco deco-contact" viewBox="0 0 560 560" aria-hidden="true">
-    <circle class="orb-slow" cx="280" cy="280" r="240" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="12 14"/>
-    <circle class="orb-rev" cx="280" cy="280" r="180" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="5 9"/>
-    <circle class="pulse-ring" cx="280" cy="280" r="115" fill="none" stroke="currentColor" stroke-width="1"/>
+  <div class="contact-ticker" aria-hidden="true"><div><span>LET’S COLLABORATE</span><span>TRICHY · CHENNAI · REMOTE</span><span>FULL-STACK DEVELOPER</span><span>LET’S COLLABORATE</span><span>TRICHY · CHENNAI · REMOTE</span><span>FULL-STACK DEVELOPER</span></div></div>
+  <svg class="deco deco-contact" id="contactDeco" viewBox="0 0 600 600" aria-hidden="true">
+    <g class="orb-slow">
+      <circle cx="300" cy="300" r="260" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="12 14"/>
+      <circle cx="560" cy="300" r="7" fill="#E85D2A"/>
+      <circle cx="40" cy="300" r="5" fill="currentColor"/>
+    </g>
+    <g class="orb-rev">
+      <circle cx="300" cy="300" r="196" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="5 9"/>
+      <polygon class="contact-star" points="300,118 326,274 482,300 326,326 300,482 274,326 118,300 274,274" fill="none" stroke="#E85D2A" stroke-width="1" opacity=".55"/>
+    </g>
+    <circle class="pulse-ring" cx="300" cy="300" r="130" fill="none" stroke="currentColor" stroke-width="1.2"/>
+    <circle class="pulse-ring-2" cx="300" cy="300" r="90" fill="none" stroke="#E85D2A" stroke-width="1.2"/>
   </svg>
   <h2>Let’s build something.</h2>
   <p class="pref">Open to Trichy · Chennai · Remote · Hybrid</p>
