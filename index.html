@@ -1,10 +1,9 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Santhosh Kumar C — Full-stack developer</title>
-<script>(function(){try{var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Barlow+Condensed:wght@400;500;600&display=swap" rel="stylesheet">
@@ -12,18 +11,12 @@
 </head>
 <body>
 <div class="prog" aria-hidden="true"></div>
-<div class="curtain" aria-hidden="true"><div class="curtain-gold"></div><div class="curtain-bg"><span class="curtain-label"></span></div></div>
+<div class="curtain" aria-hidden="true"><div class="curtain-accent"></div><div class="curtain-bg"><span class="curtain-label"></span></div></div>
 <div class="dot"></div><div class="badge"><span>EXPLORE</span></div>
 <div class="pre" aria-hidden="true"><i class="t"></i><i class="b"></i><b id="pct">00%</b></div>
 <nav>
   <a href="#top">Santhosh Kumar</a>
-  <div><a href="#work">Work</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#hobbies">Hobbies</a><a href="#resume">Résumé</a><a href="#contact">Contact</a></div>
-  <button type="button" class="theme-btn" id="themeBtn" aria-label="Switch to dark mode" aria-pressed="false" title="Toggle dark / light mode">
-    <span class="theme-ico" aria-hidden="true">
-      <svg class="ico-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v2.5M12 19.5V22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M2 12h2.5M19.5 12H22M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-      <svg class="ico-moon" viewBox="0 0 24 24"><path d="M20.2 14.4A8.5 8.5 0 0 1 9.6 3.8a8.5 8.5 0 1 0 10.6 10.6Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
-    </span>
-  </button>
+  <div><a href="#pendulum">3D Stage</a><a href="#work">Work</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#hobbies">Hobbies</a><a href="#resume">Résumé</a><a href="#contact">Contact</a></div>
 </nav>
 
 <header class="intro" id="top">
@@ -53,8 +46,32 @@
       <div class="facts"><span>Trichy, Tamil Nadu</span><span>Trichy · Chennai · Remote · Hybrid</span></div>
     </div>
   </div>
-  <div class="hint"><span>Scroll to step inside</span><i class="hint-line" aria-hidden="true"></i></div>
+  <div class="hint"><span>Scroll to enter 3D stage</span><i class="hint-line" aria-hidden="true"></i></div>
 </header>
+
+<!-- Three.js 3D Pendulum Dynamic Color & Message Stage -->
+<section class="pendulum pad" id="pendulum" data-state="0">
+  <canvas id="pendulum3d" aria-hidden="true"></canvas>
+  <div class="pend-hud">
+    <div class="pend-top">
+      <span class="pend-tag">01 / 04 · 3D PENDULUM MOTION</span>
+      <span class="pend-state-name" id="pendPalette">DEEP TEAL</span>
+    </div>
+    <div class="pend-center">
+      <p class="pend-kicker" id="pendSub">Three.js harmonic swing · color &amp; story shift on every pass</p>
+      <h2 class="pend-title" id="pendMsg">CRAFTING FULL-STACK SYSTEMS</h2>
+    </div>
+    <div class="pend-foot">
+      <div class="pend-dots" role="tablist" aria-label="Pendulum states">
+        <button type="button" class="pend-dot is-active" data-pend="0" aria-label="State 1: Deep Teal"></button>
+        <button type="button" class="pend-dot" data-pend="1" aria-label="State 2: Warm Cream"></button>
+        <button type="button" class="pend-dot" data-pend="2" aria-label="State 3: Burnt Orange"></button>
+        <button type="button" class="pend-dot" data-pend="3" aria-label="State 4: Abyssal Teal"></button>
+      </div>
+      <button type="button" class="g-btn pend-nudge" id="pendNudge">Swing pendulum</button>
+    </div>
+  </div>
+</section>
 
 <div class="mq a" aria-hidden="true"><div><span>Full-stack developer</span><span>React</span><span>MySQL</span><span>Movie-Mate</span><span>Full-stack developer</span><span>React</span><span>MySQL</span><span>Movie-Mate</span></div></div>
 
@@ -111,7 +128,7 @@
   </svg>
   <div class="sec-head">
     <h2 class="sec">Toolkit</h2>
-    <p class="skills-hint">Press any skill to see what I built with it</p>
+    <p class="skills-hint">Press any skill eye to inspect project work</p>
   </div>
   <div class="grid">
     <div class="skill">
@@ -123,11 +140,11 @@
         </li>
         <li>
           <button type="button" class="skill-btn" aria-expanded="false"><span>CSS</span><svg class="skill-eye" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle class="eye-pupil" cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
-          <div class="skill-desc"><div class="skill-desc-inner"><p>Crafted responsive grids, dark/light color palettes, custom cursor styling, and smooth transitions for Movie-Mate and this portfolio.</p></div></div>
+          <div class="skill-desc"><div class="skill-desc-inner"><p>Crafted responsive grids, Deep Teal &amp; Cream palettes, glassmorphism layers, and smooth motion transitions.</p></div></div>
         </li>
         <li>
           <button type="button" class="skill-btn" aria-expanded="false"><span>JavaScript</span><svg class="skill-eye" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle class="eye-pupil" cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
-          <div class="skill-desc"><div class="skill-desc-inner"><p>Built interactive UI behavior, client-side validation, canvas motion, and GSAP scroll animations across web projects.</p></div></div>
+          <div class="skill-desc"><div class="skill-desc-inner"><p>Built interactive UI behavior, Three.js 3D graphics, weighted lerp physics, and GSAP scroll choreography.</p></div></div>
         </li>
         <li>
           <button type="button" class="skill-btn" aria-expanded="false"><span>React</span><svg class="skill-eye" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle class="eye-pupil" cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
@@ -220,33 +237,28 @@
       </div>
       <div class="music-stage">
         <svg class="airpods-svg" viewBox="0 0 320 190" aria-hidden="true">
-          <!-- acoustic soundwaves -->
           <path class="wave w1" d="M58 60c-16 14-16 42 0 56" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
           <path class="wave w2" d="M44 48c-22 22-22 60 0 82" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
           <path class="wave w1" d="M262 60c16 14 16 42 0 56" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
           <path class="wave w2" d="M276 48c22 22 22 60 0 82" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-          <!-- AirPods charging case -->
           <g class="pod-case">
             <rect x="116" y="66" width="88" height="92" rx="22" class="pod-shell"/>
             <path d="M116 94h88" class="pod-seam"/>
             <rect x="148" y="88" width="24" height="5" rx="2.5" class="pod-hinge"/>
             <circle cx="160" cy="112" r="3.5" class="pod-led"/>
           </g>
-          <!-- left AirPod -->
           <g class="pod pod-l">
             <rect x="82" y="54" width="11" height="74" rx="5.5" class="pod-shell"/>
             <ellipse cx="82" cy="56" rx="18" ry="15" class="pod-shell"/>
             <ellipse cx="70" cy="56" rx="4" ry="7" class="pod-mesh"/>
             <rect x="85" y="122" width="5" height="6" rx="2" class="pod-tip"/>
           </g>
-          <!-- right AirPod -->
           <g class="pod pod-r">
             <rect x="227" y="54" width="11" height="74" rx="5.5" class="pod-shell"/>
             <ellipse cx="238" cy="56" rx="18" ry="15" class="pod-shell"/>
             <ellipse cx="250" cy="56" rx="4" ry="7" class="pod-mesh"/>
             <rect x="230" y="122" width="5" height="6" rx="2" class="pod-tip"/>
           </g>
-          <!-- floating notes -->
           <text class="note n1" x="108" y="42">♪</text>
           <text class="note n2" x="202" y="38">♫</text>
         </svg>
@@ -270,19 +282,15 @@
           <div class="sq d"></div><div class="sq l"></div><div class="sq d"></div><div class="sq l"></div>
           <div class="sq l"></div><div class="sq d"></div><div class="sq l"></div><div class="sq d"></div>
           <div class="sq d"></div><div class="sq l"></div><div class="sq d"></div><div class="sq l"></div>
-          <!-- black king (top-right) -->
           <div class="piece p-bk" style="--cx:2;--cy:0" aria-hidden="true">
             <svg viewBox="0 0 36 36"><path d="M18 4v6M15 7h6M11 16c0-4 3-6 7-6s7 2 7 6l-2 9H13l-2-9Zm-1 12h16v3H10v-3Z" fill="currentColor"/></svg>
           </div>
-          <!-- black pawn (moves e7->e5) -->
           <div class="piece p-bp" id="pieceBp" style="--cx:1;--cy:0" aria-hidden="true">
             <svg viewBox="0 0 36 36"><circle cx="18" cy="11" r="4.5" fill="currentColor"/><path d="M14 16h8l2 10H12l2-10Zm-3 12h14v3H11v-3Z" fill="currentColor"/></svg>
           </div>
-          <!-- white knight (moves Ng1->f3) -->
           <div class="piece p-wn" id="pieceWn" style="--cx:3;--cy:3" aria-hidden="true">
             <svg viewBox="0 0 36 36"><path d="M23 26H12l1-5 4-4-4-1-2-3 4-5 3-2 1 2c4 1 7 5 7 10 0 3-1 6-3 8Zm-13 2h16v3H10v-3Z" fill="currentColor" stroke="var(--chess-stroke)" stroke-width="1.2"/></svg>
           </div>
-          <!-- white pawn (moves e2->e4) -->
           <div class="piece p-wp" id="pieceWp" style="--cx:1;--cy:3" aria-hidden="true">
             <svg viewBox="0 0 36 36"><circle cx="18" cy="11" r="4.5" fill="currentColor" stroke="var(--chess-stroke)" stroke-width="1.2"/><path d="M14 16h8l2 10H12l2-10Zm-3 12h14v3H11v-3Z" fill="currentColor" stroke="var(--chess-stroke)" stroke-width="1.2"/></svg>
           </div>
@@ -330,7 +338,6 @@
     <p class="resume-feedback" id="resumeFeedback" aria-live="polite"></p>
 
     <div class="resume-stage" id="resumeStage">
-      <!-- 3D Flip-Book Sheet View -->
       <div class="resume-book" id="resumeBook">
         <article class="resume-face face-front" aria-label="Résumé page 1">
           <header class="rs-head">
@@ -364,7 +371,7 @@
               <em>2023 – 2024</em>
             </div>
           </div>
-          <footer class="rs-foot"><span>Page 1 of 2</span><button type="button" class="rs-corner" data-flip>Flip to page 2 →</button></footer>
+          <footer class="rs-foot"><span>Page 1 of 2</span><button type="button" class="rs-corner" data-flip>Flip to page 2</button></footer>
         </article>
 
         <article class="resume-face face-back" aria-label="Résumé page 2">
@@ -400,11 +407,10 @@
             <h5>Certifications &amp; Additional Info</h5>
             <p><strong>Full Stack Development Certification</strong> — Orvionar Tech (2026) · <strong>Languages:</strong> English, Tamil · <strong>Open to:</strong> Trichy · Chennai · Remote · Hybrid</p>
           </div>
-          <footer class="rs-foot"><span>Page 2 of 2</span><button type="button" class="rs-corner" data-flip>← Flip to page 1</button></footer>
+          <footer class="rs-foot"><span>Page 2 of 2</span><button type="button" class="rs-corner" data-flip>Flip to page 1</button></footer>
         </article>
       </div>
 
-      <!-- Raw PDF Embed View (toggled via PDF view button) -->
       <div class="resume-pdf-wrap" id="resumePdfWrap" hidden>
         <iframe class="resume-frame" id="resumeFrame" data-src="assets/Santhosh_Resume.pdf#toolbar=0&amp;navpanes=0&amp;view=FitH" title="Santhosh Kumar C Résumé PDF"></iframe>
       </div>
@@ -428,11 +434,6 @@
   </div>
 </section>
 <footer><span>© 2026 Santhosh Kumar C</span><span>Tiruchirappalli, Tamil Nadu</span></footer>
-
-<button type="button" class="sound-pill" id="soundBtn" aria-pressed="true" aria-label="Toggle UI sound effects">
-  <span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i></span>
-  <span class="sound-txt">Sound: On</span>
-</button>
 
 <!-- Glassmorphism Résumé Fullscreen Modal -->
 <div class="g-modal" id="resumeModal" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-label="Full screen résumé viewer">
@@ -475,8 +476,10 @@
     <button type="button" class="g-btn close-btn g-prompt-close" id="promptClose">Close</button>
   </div>
 </div>
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>
