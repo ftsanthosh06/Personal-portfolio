@@ -263,24 +263,67 @@ function setBtnLabel(btn,txt){
   const dots=document.querySelectorAll('.pend-dot'),nudgeBtn=document.getElementById('pendNudge');
 
   const states=[
-    {name:'DEEP TEAL',title:'CRAFTING FULL-STACK SYSTEMS',sub:'React, Python & MySQL engineered with Paco-like clarity.',bob:0xFF7847,ring:0xF5EFE2},
-    {name:'WARM CREAM',title:'BUILT & SHIPPED MOVIE-MATE',sub:'Live movie ratings, reviews & discovery on Render and Vercel.',bob:0xC24115,ring:0x082428},
-    {name:'BURNT ORANGE',title:'PRECISION IN EVERY MOTION',sub:'Weighted 0.12 lerp physics, 3D geometry & tactile ripples.',bob:0x082428,ring:0xFAF6EC},
-    {name:'ABYSSAL TEAL',title:'READY TO BUILD WITH YOU',sub:'Open to Trichy, Chennai, Remote & Hybrid roles.',bob:0xFF8856,ring:0xF5EFE2}
+    {name:'DEEP TEAL · ANTON',title:'CRAFTING FULL-STACK SYSTEMS',sub:'React, Python & MySQL engineered with Paco-like clarity.',bob:0xFF7847,ring:0xF5EFE2},
+    {name:'WARM CREAM · INSTRUMENT SERIF',title:'Built & Shipped Movie-Mate',sub:'Live movie ratings, reviews & discovery on Render and Vercel.',bob:0xC24115,ring:0x082428},
+    {name:'BURNT ORANGE · SYNE DISPLAY',title:'PRECISION IN EVERY MOTION',sub:'Weighted 0.12 lerp physics, 3D geometry & tactile ripples.',bob:0x082428,ring:0xFAF6EC},
+    {name:'ABYSSAL TEAL · SPACE MONO',title:'READY TO BUILD WITH YOU',sub:'Open to Trichy, Chennai, Remote & Hybrid roles.',bob:0xFF8856,ring:0xF5EFE2}
   ];
-  let idx=0,lastSign=1,swingBoost=0,manualHold=0;
+  let idx=0,lastSign=1,swingBoost=0,manualHold=0,scramRaf=0,glitchTimer=null;
+  const GLYPHS='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#/$%@&*<>+=-';
 
-  function setPendulumState(nextIdx){
+  function scrambleGlitch(el,target,ms,withGlitch){
+    if(withGlitch&&scramRaf)cancelAnimationFrame(scramRaf);
+    if(reduce){
+      el.textContent=target;
+      if(withGlitch){el.setAttribute('data-text',target);el.classList.remove('is-glitching')}
+      return;
+    }
+    if(withGlitch){
+      el.classList.add('is-glitching');
+      if(glitchTimer)clearTimeout(glitchTimer);
+    }
+    const start=performance.now();
+    function tick(now){
+      const p=Math.min((now-start)/ms,1);
+      const locked=Math.floor(p*target.length);
+      let out='';
+      for(let i=0;i<target.length;i++){
+        const ch=target[i];
+        if(ch===' '||ch==='·'||ch==='-'){out+=ch;continue}
+        out+=i<locked?ch:GLYPHS[(Math.random()*GLYPHS.length)|0];
+      }
+      el.textContent=out;
+      if(withGlitch)el.setAttribute('data-text',out);
+      if(p<1){
+        const id=requestAnimationFrame(tick);
+        if(withGlitch)scramRaf=id;
+      }else{
+        el.textContent=target;
+        if(withGlitch){
+          el.setAttribute('data-text',target);
+          glitchTimer=setTimeout(()=>el.classList.remove('is-glitching'),110);
+        }
+      }
+    }
+    const id=requestAnimationFrame(tick);
+    if(withGlitch)scramRaf=id;
+  }
+
+  function setPendulumState(nextIdx,animate=true){
     idx=((nextIdx%states.length)+states.length)%states.length;
     const st=states[idx];
     section.setAttribute('data-state',String(idx));
     tagNode.textContent=`0${idx+1} / 04 · 3D PENDULUM MOTION`;
-    palNode.textContent=st.name;
     dots.forEach((d,i)=>d.classList.toggle('is-active',i===idx));
-    if(!reduce){
-      gsap.fromTo([msgNode,subNode],{y:18,opacity:0},{y:0,opacity:1,stagger:.05,duration:.5,ease:'expo.out',overwrite:'auto'});
+    if(animate&&!reduce){
+      scrambleGlitch(msgNode,st.title,480,true);
+      scrambleGlitch(palNode,st.name,320,false);
+      gsap.fromTo(subNode,{y:14,opacity:0},{y:0,opacity:1,duration:.45,ease:'expo.out',overwrite:'auto'});
+    }else{
+      msgNode.textContent=st.title;
+      msgNode.setAttribute('data-text',st.title);
+      palNode.textContent=st.name;
     }
-    msgNode.textContent=st.title;
     subNode.textContent=st.sub;
     if(bobMat&&ringMat){
       bobMat.color.setHex(st.bob);
@@ -289,8 +332,8 @@ function setBtnLabel(btn,txt){
     }
   }
 
-  dots.forEach(d=>d.addEventListener('click',()=>{manualHold=performance.now()+3500;setPendulumState(Number(d.dataset.pend))}));
-  nudgeBtn.addEventListener('click',()=>{swingBoost=.45;manualHold=performance.now()+3500;setPendulumState(idx+1)});
+  dots.forEach(d=>d.addEventListener('click',()=>{manualHold=performance.now()+3500;setPendulumState(Number(d.dataset.pend),true)}));
+  nudgeBtn.addEventListener('click',()=>{swingBoost=.48;manualHold=performance.now()+3500;setPendulumState(idx+1,true)});
 
   let renderer=null,scene=null,camera=null,pivot=null,bob=null,gimbal1=null,gimbal2=null,shards=[],bobMat=null,ringMat=null;
   if(window.THREE){
@@ -298,47 +341,47 @@ function setBtnLabel(btn,txt){
       renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true});
       renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));
       scene=new THREE.Scene();
-      camera=new THREE.PerspectiveCamera(42,1,.1,100);
-      camera.position.set(0,.2,8.4);
+      camera=new THREE.PerspectiveCamera(46,1,.1,100);
+      camera.position.set(0,.3,9.6);
 
       scene.add(new THREE.AmbientLight(0xFAF6EC,.75));
-      const keyLight=new THREE.DirectionalLight(0xFF8856,1.4);keyLight.position.set(4,6,5);scene.add(keyLight);
-      const rimLight=new THREE.PointLight(0xF5EFE2,1.2,25);rimLight.position.set(-5,-2,4);scene.add(rimLight);
+      const keyLight=new THREE.DirectionalLight(0xFF8856,1.45);keyLight.position.set(4,6,5);scene.add(keyLight);
+      const rimLight=new THREE.PointLight(0xF5EFE2,1.25,28);rimLight.position.set(-5,-2,4);scene.add(rimLight);
 
       pivot=new THREE.Group();
-      pivot.position.set(0,3.3,0);
+      pivot.position.set(0,4.1,0);
       scene.add(pivot);
 
       const rodMat=new THREE.MeshStandardMaterial({color:0xF5EFE2,metalness:.55,roughness:.3,transparent:true,opacity:.65});
-      const rod=new THREE.Mesh(new THREE.CylinderGeometry(.035,.035,4.6,12),rodMat);
-      rod.position.y=-2.3;
+      const rod=new THREE.Mesh(new THREE.CylinderGeometry(.042,.042,5.6,12),rodMat);
+      rod.position.y=-2.8;
       pivot.add(rod);
 
-      bobMat=new THREE.MeshStandardMaterial({color:states[0].bob,emissive:states[0].bob,emissiveIntensity:.28,metalness:.35,roughness:.25,flatShading:true});
-      bob=new THREE.Mesh(new THREE.IcosahedronGeometry(.72,1),bobMat);
-      bob.position.y=-4.6;
+      bobMat=new THREE.MeshStandardMaterial({color:states[0].bob,emissive:states[0].bob,emissiveIntensity:.32,metalness:.35,roughness:.24,flatShading:true});
+      bob=new THREE.Mesh(new THREE.IcosahedronGeometry(1.02,1),bobMat);
+      bob.position.y=-5.6;
       pivot.add(bob);
 
-      ringMat=new THREE.MeshBasicMaterial({color:states[0].ring,wireframe:true,transparent:true,opacity:.45});
-      gimbal1=new THREE.Mesh(new THREE.TorusGeometry(1.15,.02,12,48),ringMat);
-      gimbal1.position.y=-4.6;
+      ringMat=new THREE.MeshBasicMaterial({color:states[0].ring,wireframe:true,transparent:true,opacity:.48});
+      gimbal1=new THREE.Mesh(new THREE.TorusGeometry(1.58,.025,12,56),ringMat);
+      gimbal1.position.y=-5.6;
       pivot.add(gimbal1);
 
-      gimbal2=new THREE.Mesh(new THREE.TorusGeometry(1.55,.015,10,56),ringMat);
-      gimbal2.position.y=-4.6;
+      gimbal2=new THREE.Mesh(new THREE.TorusGeometry(2.12,.018,10,64),ringMat);
+      gimbal2.position.y=-5.6;
       gimbal2.rotation.x=Math.PI/2.4;
       pivot.add(gimbal2);
 
-      const shardGeo=new THREE.OctahedronGeometry(.18,0);
-      for(let i=0;i<14;i++){
+      const shardGeo=new THREE.OctahedronGeometry(.24,0);
+      for(let i=0;i<24;i++){
         const sh=new THREE.Mesh(shardGeo,ringMat);
-        sh.position.set((Math.random()-.5)*11,(Math.random()-.5)*6.5,(Math.random()-.5)*4-1);
+        sh.position.set((Math.random()-.5)*16,(Math.random()-.5)*9,(Math.random()-.5)*5-1.2);
         sh.userData={sp:.4+Math.random()*.7,ph:Math.random()*6.28};
         scene.add(sh);shards.push(sh);
       }
 
       const resize3D=()=>{
-        const w=section.clientWidth,h=section.clientHeight||540;
+        const w=section.clientWidth,h=section.clientHeight||640;
         renderer.setSize(w,h,false);
         camera.aspect=w/h;
         camera.updateProjectionMatrix();
@@ -352,13 +395,13 @@ function setBtnLabel(btn,txt){
   ScrollTrigger.create({trigger:section,start:'top bottom',end:'bottom top',onUpdate:s=>pendScroll=s.progress});
 
   renderPendulum=t=>{
-    const amp=.68+swingBoost;
+    const amp=.82+swingBoost;
     swingBoost*=.96;
     const angle=Math.sin(t*1.25+pendScroll*2.4)*amp;
     const sign=angle>=0?1:-1;
     if(sign!==lastSign){
       lastSign=sign;
-      if(performance.now()>manualHold)setPendulumState(idx+1);
+      if(performance.now()>manualHold)setPendulumState(idx+1,true);
     }
     if(renderer&&pivot){
       pivot.rotation.z=angle;
@@ -372,13 +415,13 @@ function setBtnLabel(btn,txt){
         sh.position.y+=Math.sin(t*sh.userData.sp+sh.userData.ph)*.003;
       }
       const nx=(ptr.x/innerWidth-.5),ny=(ptr.y/innerHeight-.5);
-      camera.position.x+=(nx*1.3-camera.position.x)*LERP;
-      camera.position.y+=(.2-ny*.8-camera.position.y)*LERP;
-      camera.lookAt(0,-.4,0);
+      camera.position.x+=(nx*1.5-camera.position.x)*LERP;
+      camera.position.y+=(.3-ny*1.0-camera.position.y)*LERP;
+      camera.lookAt(0,-.6,0);
       renderer.render(scene,camera);
     }
   };
-  setPendulumState(0);
+  setPendulumState(0,false);
 })();
 
 /* curtain wipe navigation transition */
