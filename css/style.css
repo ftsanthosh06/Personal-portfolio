@@ -137,7 +137,7 @@ nav div{display:flex;gap:1.4rem;flex-wrap:wrap;justify-content:center}
 .deco-skills{left:-6vw;bottom:3rem;width:min(46vw,440px);color:rgba(255,120,71,.16)}
 .deco-hobbies{right:-5vw;bottom:2rem;width:min(44vw,440px);color:rgba(194,65,21,.16)}
 .deco-resume{left:-6vw;top:4rem;width:min(44vw,440px);color:rgba(245,239,226,.13)}
-.deco-contact{inset:0;margin:auto;width:min(88vw,620px);height:min(88vw,620px);color:rgba(8,36,40,.14);will-change:transform}
+.deco-contact{inset:0;margin:auto;width:min(88vw,620px);height:min(88vw,620px);color:rgba(8,36,40,.22);will-change:transform}
 .orb-slow,.orb-rev,.geo-float,.pulse-ring,.pulse-ring-2,.contact-star{transform-box:fill-box;transform-origin:center}
 
 /* work — Stacked Project Cards with Scroll Reveals */
@@ -363,18 +363,19 @@ nav div{display:flex;gap:1.4rem;flex-wrap:wrap;justify-content:center}
 /* glassmorphism highlights reserved for key showcase containers */
 .skill,.hobby-card,.feat div,.skills-hint{box-shadow:0 16px 38px rgba(8,36,40,.12)}
 
-/* contact — Warm Cream + Deep Teal + Burnt Orange + Kinetic Graphics */
-.contact{padding-block:clamp(5.5rem,13vw,9.5rem);text-align:center;background:radial-gradient(circle at 50% 45%,var(--cream-p) 0%,var(--cream) 62%,#E5DAC3 100%);color:var(--teal-d)}
-.contact-ticker{position:absolute;top:50%;left:0;right:0;transform:translateY(-50%) rotate(-3deg);overflow:hidden;white-space:nowrap;pointer-events:none;z-index:0;opacity:.08}
+/* contact — Burnt Terracotta Orange + Cream + Deep Teal + Kinetic Graphics */
+.contact{padding-block:clamp(5.5rem,13vw,9.5rem);text-align:center;background:radial-gradient(circle at 50% 42%,#EA6332 0%,#CC461A 60%,#9E3210 100%);color:var(--cream-p)}
+.contact-ticker{position:absolute;top:50%;left:0;right:0;transform:translateY(-50%) rotate(-3deg);overflow:hidden;white-space:nowrap;pointer-events:none;z-index:0;opacity:.1}
 .contact-ticker div{display:inline-flex;gap:3rem;padding-right:3rem;animation:mq 26s linear infinite}
 .contact-ticker span{font:400 clamp(4rem,13vw,11rem)/1 var(--display);color:var(--teal-d)}
-.contact h2{margin:0 auto 2.5rem;font:400 clamp(4rem,14vw,12rem)/.88 var(--display);text-transform:uppercase;max-width:10ch;color:var(--teal-d)}
-.pref{margin:0 0 2.5rem;font:400 1.5rem var(--label);letter-spacing:.12em;color:var(--orange-d)}
+.contact h2{margin:0 auto 2.2rem;font:400 clamp(4rem,14vw,12rem)/.88 var(--display);text-transform:uppercase;max-width:10ch;color:var(--cream-p)}
+.pref{display:inline-block;margin:0 auto 2.4rem;padding:.45rem 1.25rem;border-radius:999px;border:1px solid rgba(250,246,236,.32);background:rgba(8,36,40,.22);font:400 1.35rem/1.2 var(--label);letter-spacing:.11em;color:var(--cream-p)}
 .links{display:flex;justify-content:center;gap:1.3rem;flex-wrap:wrap}
 .mag{display:inline-block}
-.btn{padding:.9rem 2.2rem;border-radius:999px;font:400 1.4rem var(--label);letter-spacing:.1em;border:1.5px solid var(--teal-d);color:var(--teal-d);background:transparent}
-.btn.p{background:var(--orange);color:var(--cream-p);border-color:var(--orange)}
-.btn:hover{background:var(--teal-d);border-color:var(--teal-d);color:var(--cream-p)}
+.btn{padding:.9rem 2.2rem;border-radius:999px;font:400 1.4rem var(--label);letter-spacing:.1em;border:1.5px solid var(--cream-p);color:var(--cream-p);background:rgba(8,36,40,.2)}
+.btn.p{background:var(--teal-d);color:var(--cream-p);border-color:var(--teal-d)}
+.btn:hover{background:var(--cream-p);border-color:var(--cream-p);color:var(--teal-d)}
+.contact .btn.aw-btn:hover .sat{background:var(--teal-d);border-color:var(--teal-d);color:var(--cream-p)}
 
 /* Hanging anchor cord & pin for static boxes */
 .hobby-card::before,.skill::before{content:"";position:absolute;top:-32px;left:50%;width:1.5px;height:32px;background:linear-gradient(to bottom,transparent,var(--orange));pointer-events:none}
