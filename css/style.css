@@ -164,14 +164,14 @@ nav div{display:flex;gap:1.4rem;flex-wrap:wrap;justify-content:center}
 .meta h3{margin:0;font:400 clamp(2rem,4.4vw,3.6rem)/1 var(--display);text-transform:uppercase;color:var(--teal-d)}
 .meta span{font:400 1.2rem var(--label);letter-spacing:.1em;color:var(--orange-d)}
 .panel p{margin:0;max-width:64ch;color:var(--ink-soft)}
-.feat{flex:1;min-height:0;display:grid;gap:.85rem;align-content:center}
-.feat div{display:grid;grid-template-columns:4.2rem 1fr;gap:.9rem;padding:1.15rem;border:1px solid rgba(8,36,40,.2);background:rgba(255,255,255,.72);box-shadow:0 12px 28px rgba(8,36,40,.08)}
-.feat b{font:400 3rem/1 var(--display);color:var(--orange-d)}
-.feat h4{margin:0;font:400 1.55rem/1.1 var(--label);letter-spacing:.06em;color:var(--teal-d)}
-.feat p{margin:.15rem 0 0;color:var(--ink-soft)}
+.feat{flex:1;min-height:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.85rem;align-content:center}
+.feat div{display:grid;grid-template-columns:3.6rem 1fr;gap:.8rem;padding:1.05rem;border:1px solid rgba(8,36,40,.2);background:rgba(255,255,255,.76);box-shadow:0 12px 28px rgba(8,36,40,.08)}
+.feat b{font:400 2.6rem/1 var(--display);color:var(--orange-d)}
+.feat h4{margin:0;font:400 1.45rem/1.1 var(--label);letter-spacing:.06em;color:var(--teal-d)}
+.feat p{margin:.15rem 0 0;color:var(--ink-soft);font-size:1.02rem;line-height:1.35}
 @media(max-width:680px){
- .stack{min-height:clamp(340px,56svh,480px)}
- .feat{gap:.5rem}.feat div{grid-template-columns:2.8rem 1fr;padding:.75rem;gap:.6rem}.feat b{font-size:2.1rem}.feat h4{font-size:1.25rem}.feat p{font-size:.95rem}
+ .stack{min-height:clamp(380px,62svh,520px)}
+ .feat{grid-template-columns:1fr;gap:.45rem}.feat div{grid-template-columns:2.4rem 1fr;padding:.6rem .75rem;gap:.5rem}.feat b{font-size:1.75rem}.feat h4{font-size:1.15rem}.feat p{font-size:.9rem;line-height:1.25}
 }
 
 /* experience — Cream Parchment + Deep Teal + Burnt Orange */

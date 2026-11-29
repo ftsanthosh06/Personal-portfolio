@@ -614,7 +614,7 @@ gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:'.intro',start:'top
       .to(m2,{scaleX:0,transformOrigin:'right center',duration:.24,ease:'expo.inOut'},.32)
       .to(c2,{xPercent:-108,y:-20,rotateZ:-7,scale:.9,opacity:0,duration:.42},.52)
       .to(c3,{xPercent:0,y:0,scale:1,rotateZ:0,opacity:1,duration:.42},.52)
-      .from('.w3 .feat > div',{y:-22,opacity:0,stagger:.05,duration:.24,ease:'power2.out'},.68),
+      .from('.w3 .feat > div',{y:-18,opacity:0,stagger:.04,duration:.22,ease:'power2.out'},.58),
     onUpdate:self=>{
       const p=self.progress;
       setStackUi(p<.36?0:p<.74?1:2);
