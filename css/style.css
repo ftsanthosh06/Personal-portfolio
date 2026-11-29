@@ -377,7 +377,7 @@ nav div{display:flex;gap:1.4rem;flex-wrap:wrap;justify-content:center}
 .contact-ticker{position:absolute;top:50%;left:0;right:0;transform:translateY(-50%) rotate(-3deg);overflow:hidden;white-space:nowrap;pointer-events:none;z-index:0;opacity:.1}
 .contact-ticker div{display:inline-flex;gap:3rem;padding-right:3rem;animation:mq 26s linear infinite}
 .contact-ticker span{font:400 clamp(4rem,13vw,11rem)/1 var(--display);color:var(--teal-d)}
-.contact h2{margin:0 auto 2.2rem;font:400 clamp(4rem,14vw,12rem)/.88 var(--display);text-transform:uppercase;max-width:10ch;color:var(--cream-p)}
+.contact h2{margin:0 auto 2.2rem;font:400 clamp(4rem,14vw,12rem)/.88 var(--display);text-transform:uppercase;max-width:10ch;color:#0B1221;text-shadow:0 2px 0 rgba(250,246,236,.16)}
 .pref{display:inline-block;margin:0 auto 2.4rem;padding:.45rem 1.25rem;border-radius:999px;border:1px solid rgba(250,246,236,.32);background:rgba(8,36,40,.22);font:400 1.35rem/1.2 var(--label);letter-spacing:.11em;color:var(--cream-p)}
 .links{display:flex;justify-content:center;gap:1.3rem;flex-wrap:wrap}
 .mag{display:inline-block}
