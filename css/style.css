@@ -16,8 +16,14 @@ button{font:inherit;color:inherit}
 .pad{padding-inline:clamp(1.2rem,5vw,4rem)}
 ul{margin:0}
 
-/* scroll progress */
+/* scroll progress + vertical pour stream rail */
 .prog{position:fixed;top:0;left:0;right:0;height:3px;z-index:120;background:linear-gradient(90deg,var(--orange),var(--cream));transform-origin:left center;transform:scaleX(0);pointer-events:none}
+.pour-rail{position:fixed;right:clamp(6px,1.2vw,14px);top:50%;transform:translateY(-50%);width:4px;height:38vh;border-radius:99px;background:rgba(245,239,226,.14);border:1px solid rgba(255,120,71,.28);z-index:85;pointer-events:none;overflow:visible}
+.pour-fill{position:absolute;inset:0;border-radius:99px;background:linear-gradient(180deg,var(--orange),var(--orange-b),var(--cream));transform-origin:top center;transform:scaleY(0)}
+.pour-drop{position:absolute;left:50%;top:0;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;background:var(--orange-b);box-shadow:0 0 12px rgba(255,120,71,.75)}
+.pour-seam{position:absolute;top:-1px;left:0;width:100%;height:clamp(28px,4.5vw,56px);color:var(--seam-color,#082428);transform-origin:top center;pointer-events:none;z-index:2}
+.exp{--seam-color:#082428}.skills{--seam-color:#E3D6BE}.hobbies{--seam-color:#061A1E}.resume{--seam-color:#E7DEC9}.contact{--seam-color:#061A1E}
+@media(max-width:640px){.pour-rail{display:none}}
 
 /* curtain wipe page transition */
 .curtain{position:fixed;inset:0;z-index:140;pointer-events:none;overflow:hidden}
@@ -106,13 +112,11 @@ nav div{display:flex;gap:1.4rem;flex-wrap:wrap;justify-content:center}
 .pendulum[data-state="1"] .pend-title{font-family:"Instrument Serif",Georgia,serif;font-style:italic;text-transform:none;font-size:clamp(3.1rem,10vw,8.6rem);line-height:.94;letter-spacing:-.01em}
 .pendulum[data-state="2"] .pend-title{font-family:"Syne",sans-serif;font-weight:800;font-size:clamp(2.2rem,7vw,6.2rem);line-height:.96;letter-spacing:-.03em}
 .pendulum[data-state="3"] .pend-title{font-family:"Space Mono",monospace;font-weight:700;font-size:clamp(1.85rem,5.8vw,5rem);line-height:1.02;letter-spacing:-.02em}
-.pend-title.is-glitching{animation:glitchSkew .22s steps(2) infinite}
-.pend-title.is-glitching::before,.pend-title.is-glitching::after{content:attr(data-text);position:absolute;inset:0;pointer-events:none}
-.pend-title.is-glitching::before{color:var(--p-g1);transform:translate(-3px,1px);clip-path:inset(12% 0 56% 0);animation:glitchSliceA .18s steps(2) infinite}
-.pend-title.is-glitching::after{color:var(--p-g2);transform:translate(3px,-1px);clip-path:inset(54% 0 10% 0);animation:glitchSliceB .16s steps(2) infinite}
-@keyframes glitchSkew{0%{transform:skewX(0deg)}35%{transform:skewX(-4deg)}70%{transform:skewX(3deg)}100%{transform:skewX(0deg)}}
-@keyframes glitchSliceA{0%{clip-path:inset(8% 0 64% 0);transform:translate(-4px,1px)}50%{clip-path:inset(38% 0 28% 0);transform:translate(3px,-2px)}100%{clip-path:inset(16% 0 52% 0);transform:translate(-2px,1px)}}
-@keyframes glitchSliceB{0%{clip-path:inset(58% 0 12% 0);transform:translate(4px,-1px)}50%{clip-path:inset(24% 0 46% 0);transform:translate(-3px,2px)}100%{clip-path:inset(66% 0 8% 0);transform:translate(2px,-1px)}}
+.pend-title.is-glitching::before,.pend-title.is-glitching::after{content:attr(data-text);position:absolute;inset:0;pointer-events:none;opacity:.42}
+.pend-title.is-glitching::before{color:var(--p-g1);transform:translate(-1.5px,0);clip-path:inset(18% 0 58% 0);animation:glitchSliceA .26s steps(2) infinite}
+.pend-title.is-glitching::after{color:var(--p-g2);transform:translate(1.5px,0);clip-path:inset(58% 0 16% 0);animation:glitchSliceB .24s steps(2) infinite}
+@keyframes glitchSliceA{0%{clip-path:inset(14% 0 64% 0);transform:translate(-1.5px,0)}50%{clip-path:inset(40% 0 34% 0);transform:translate(1px,0)}100%{clip-path:inset(20% 0 56% 0);transform:translate(-1px,0)}}
+@keyframes glitchSliceB{0%{clip-path:inset(60% 0 14% 0);transform:translate(1.5px,0)}50%{clip-path:inset(28% 0 48% 0);transform:translate(-1px,0)}100%{clip-path:inset(64% 0 12% 0);transform:translate(1px,0)}}
 @media(max-width:720px){.pendulum{height:105svh;min-height:540px}}
 .pend-foot{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;padding-top:1rem;border-top:1px solid var(--p-btn-bd)}
 .pend-dots{display:flex;gap:.6rem;align-items:center}
@@ -186,7 +190,7 @@ nav div{display:flex;gap:1.4rem;flex-wrap:wrap;justify-content:center}
 /* experience — Cream Parchment + Deep Teal + Burnt Orange */
 .light{background:linear-gradient(180deg,var(--cream-2) 0%,#E3D6BE 100%);color:var(--teal-d)}
 .exp,.skills,.hobbies,.resume,.contact{position:relative;overflow:hidden}
-.exp>*:not(.deco),.skills>*:not(.deco),.hobbies>*:not(.deco),.contact>*:not(.deco){position:relative;z-index:1}
+.exp>*:not(.deco):not(.pour-seam),.skills>*:not(.deco):not(.pour-seam),.hobbies>*:not(.deco):not(.pour-seam),.contact>*:not(.deco):not(.pour-seam){position:relative;z-index:1}
 .sec{margin:0 0 3rem;font:400 clamp(3.8rem,14vw,12rem)/.85 var(--display);text-transform:uppercase}
 .exp .sec span,.hobbies .sec span{color:var(--orange-d)}
 .skills .sec span,.resume .sec span{color:var(--orange-b)}
@@ -304,7 +308,7 @@ nav div{display:flex;gap:1.4rem;flex-wrap:wrap;justify-content:center}
 
 /* resume — Deep Teal Glassmorphism + Cream Paper 3D Flip Book */
 .resume{background:radial-gradient(circle at 75% 22%,var(--teal) 0%,var(--teal-d) 65%,#041619 100%);color:var(--cream)}
-.resume>*:not(.deco):not(.glass-aura){position:relative;z-index:1}
+.resume>*:not(.deco):not(.glass-aura):not(.pour-seam){position:relative;z-index:1}
 .deco-resume{left:-6vw;top:4rem;width:min(44vw,440px);color:rgba(245,239,226,.14)}
 .glass-aura{position:absolute;border-radius:50%;filter:blur(75px);pointer-events:none;z-index:0}
 .aura-a{width:min(42vw,420px);height:min(42vw,420px);left:6%;top:18%;background:rgba(232,93,42,.28)}

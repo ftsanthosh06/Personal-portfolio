@@ -4,6 +4,27 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
 const LERP=0.12;
 
+/* smooth scrolling (Lenis + GSAP ScrollTrigger sync) */
+let lenis=null;
+if(window.Lenis&&!reduce){
+  lenis=new Lenis({
+    duration:1.2,
+    easing:t=>Math.min(1,1.001-Math.pow(2,-10*t)),
+    smoothWheel:true,
+    wheelMultiplier:.95,
+    touchMultiplier:1.35
+  });
+  lenis.on('scroll',ScrollTrigger.update);
+  gsap.ticker.add(time=>lenis.raf(time*1000));
+  gsap.ticker.lagSmoothing(0);
+}
+function smoothScrollTo(target,opts){
+  const o=opts||{};
+  if(lenis){lenis.scrollTo(target,o)}
+  else if(typeof target==='number'){window.scrollTo({top:target,behavior:o.immediate||reduce?'auto':'smooth'})}
+  else if(target){window.scrollTo({top:target.getBoundingClientRect().top+window.scrollY,behavior:o.immediate||reduce?'auto':'smooth'})}
+}
+
 /* split hero title */
 const title=document.getElementById('title');
 title.querySelectorAll('.ln').forEach(l=>{l.innerHTML=[...l.textContent].map(c=>`<span class="ch" aria-hidden="true"><span>${c===' '?'&nbsp;':c}</span></span>`).join('')});
@@ -301,8 +322,8 @@ function setBtnLabel(btn,txt){
     {name:'BURNT ORANGE · SYNE DISPLAY',title:'PRECISION IN EVERY MOTION',sub:'Weighted 0.12 lerp physics, 3D geometry & tactile ripples.',bob:0x082428,ring:0xFAF6EC},
     {name:'ABYSSAL TEAL · SPACE MONO',title:'READY TO BUILD WITH YOU',sub:'Open to Trichy, Chennai, Remote & Hybrid roles.',bob:0xFF8856,ring:0xF5EFE2}
   ];
-  let idx=0,lastSign=1,swingBoost=0,manualHold=0,scramRaf=0,glitchTimer=null;
-  const GLYPHS='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#/$%@&*<>+=-';
+  let idx=0,lastSign=1,swingBoost=0,manualHold=0,lastSwitch=0,scramRaf=0,glitchTimer=null;
+  const GLYPHS='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789·-';
 
   function scrambleGlitch(el,target,ms,withGlitch){
     if(withGlitch&&scramRaf)cancelAnimationFrame(scramRaf);
@@ -318,7 +339,7 @@ function setBtnLabel(btn,txt){
     const start=performance.now();
     function tick(now){
       const p=Math.min((now-start)/ms,1);
-      const locked=Math.floor(p*target.length);
+      const locked=Math.floor(Math.pow(p,.7)*target.length);
       let out='';
       for(let i=0;i<target.length;i++){
         const ch=target[i];
@@ -334,7 +355,7 @@ function setBtnLabel(btn,txt){
         el.textContent=target;
         if(withGlitch){
           el.setAttribute('data-text',target);
-          glitchTimer=setTimeout(()=>el.classList.remove('is-glitching'),110);
+          glitchTimer=setTimeout(()=>el.classList.remove('is-glitching'),55);
         }
       }
     }
@@ -344,14 +365,15 @@ function setBtnLabel(btn,txt){
 
   function setPendulumState(nextIdx,animate=true){
     idx=((nextIdx%states.length)+states.length)%states.length;
+    lastSwitch=performance.now();
     const st=states[idx];
     section.setAttribute('data-state',String(idx));
     tagNode.textContent=`0${idx+1} / 04 · 3D PENDULUM MOTION`;
     dots.forEach((d,i)=>d.classList.toggle('is-active',i===idx));
     if(animate&&!reduce){
-      scrambleGlitch(msgNode,st.title,480,true);
-      scrambleGlitch(palNode,st.name,320,false);
-      gsap.fromTo(subNode,{y:14,opacity:0},{y:0,opacity:1,duration:.45,ease:'expo.out',overwrite:'auto'});
+      scrambleGlitch(msgNode,st.title,280,true);
+      scrambleGlitch(palNode,st.name,220,false);
+      gsap.fromTo(subNode,{y:10,opacity:0},{y:0,opacity:1,duration:.4,ease:'expo.out',overwrite:'auto'});
     }else{
       msgNode.textContent=st.title;
       msgNode.setAttribute('data-text',st.title);
@@ -432,13 +454,14 @@ function setBtnLabel(btn,txt){
 
   renderPendulum=t=>{
     if(!pendVisible)return;
-    const amp=.82+swingBoost;
+    const amp=.82+swingBoost+pendScroll*.12;
     swingBoost*=.96;
-    const angle=Math.sin(t*1.25+pendScroll*2.4)*amp;
+    const angle=Math.sin(t*1.12)*amp;
     const sign=angle>=0?1:-1;
     if(sign!==lastSign){
       lastSign=sign;
-      if(performance.now()>manualHold)setPendulumState(idx+1,true);
+      const now=performance.now();
+      if(now>manualHold&&now-lastSwitch>1600)setPendulumState(idx+1,true);
     }
     if(renderer&&pivot){
       pivot.rotation.z=angle;
@@ -473,7 +496,7 @@ document.querySelectorAll('nav a[href^="#"]').forEach(link=>{
     const jump=()=>{
       const anchor=target.parentElement&&target.parentElement.classList.contains('pin-spacer')?target.parentElement:target;
       const y=href==='#top'?0:anchor.getBoundingClientRect().top+window.scrollY;
-      window.scrollTo(0,y);
+      smoothScrollTo(y,{immediate:true});
       ScrollTrigger.update();
     };
     if(reduce){jump();return}
@@ -625,7 +648,7 @@ gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:'.intro',start:'top
   function goCard(i){
     const idx=Math.max(0,Math.min(2,i));
     const y=st.start+(st.end-st.start)*targets[idx];
-    window.scrollTo({top:y,behavior:reduce?'auto':'smooth'});
+    smoothScrollTo(y,{duration:.95});
   }
   pills.forEach(p=>{
     attachRipple(p);
@@ -636,8 +659,24 @@ gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:'.intro',start:'top
   setStackUi(0);
 })();
 
-/* scroll progress + hanging/falling boxes + contact graphic motions */
+/* scroll progress + pour scroll features + hanging/falling boxes + contact graphic motions */
 gsap.to('.prog',{scaleX:1,ease:'none',scrollTrigger:{trigger:document.body,start:'top top',end:'bottom bottom',scrub:.2}});
+
+(function initPourScroll(){
+  const seamSvg='<svg class="pour-seam" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0,0 L1440,0 L1440,22 C1100,72 820,4 520,48 C240,86 110,18 0,36 Z" fill="currentColor"/></svg>';
+  document.querySelectorAll('.exp,.skills,.hobbies,.resume,.contact').forEach(sec=>{
+    if(!sec.querySelector(':scope > .pour-seam'))sec.insertAdjacentHTML('afterbegin',seamSvg);
+  });
+  if(reduce)return;
+  gsap.to('.pour-fill',{scaleY:1,ease:'none',scrollTrigger:{trigger:document.body,start:'top top',end:'bottom bottom',scrub:.2}});
+  gsap.to('.pour-drop',{top:'100%',ease:'none',scrollTrigger:{trigger:document.body,start:'top top',end:'bottom bottom',scrub:.2}});
+  gsap.utils.toArray('.pour-seam').forEach(seam=>{
+    gsap.fromTo(seam,{scaleY:1.85},{scaleY:.45,ease:'none',scrollTrigger:{trigger:seam.parentElement,start:'top bottom',end:'top 25%',scrub:.35}});
+  });
+  gsap.utils.toArray('.exp .sec,.sec-head,.soft').forEach(el=>{
+    gsap.fromTo(el,{clipPath:'inset(0 0 100% 0)',y:-26,opacity:0},{clipPath:'inset(0 0 0% 0)',y:0,opacity:1,duration:.95,ease:'power3.out',clearProps:'clipPath,transform',scrollTrigger:{trigger:el,start:'top 88%'}});
+  });
+})();
 
 if(!reduce){
   gsap.to('.orb-slow',{rotation:360,duration:36,repeat:-1,ease:'none'});
@@ -743,6 +782,7 @@ if(!reduce){
     }
     modal.hidden=false;modal.setAttribute('aria-hidden','false');
     document.body.style.overflow='hidden';
+    if(lenis)lenis.stop();
     if(!reduce)gsap.fromTo('.g-modal-shell',{scale:.95,opacity:0},{scale:1,opacity:1,duration:.28,ease:'power2.out'});
   }
   function closeModal(){
@@ -751,17 +791,19 @@ if(!reduce){
     if(pdfMode){book.hidden=true;pdfWrap.hidden=false;}else{book.hidden=false;pdfWrap.hidden=true;}
     modal.hidden=true;modal.setAttribute('aria-hidden','true');
     document.body.style.overflow='';
+    if(lenis&&promptEl.hidden)lenis.start();
     ScrollTrigger.refresh();
   }
   function openPrompt(){
     promptEl.hidden=false;promptEl.setAttribute('aria-hidden','false');
     document.body.style.overflow='hidden';
+    if(lenis)lenis.stop();
     if(!reduce)gsap.fromTo('.g-prompt-card',{y:18,scale:.96,opacity:0},{y:0,scale:1,opacity:1,duration:.26,ease:'power2.out'});
   }
   function closePrompt(){
     if(promptEl.hidden)return;
     promptEl.hidden=true;promptEl.setAttribute('aria-hidden','true');
-    if(modal.hidden)document.body.style.overflow='';
+    if(modal.hidden){document.body.style.overflow='';if(lenis)lenis.start();}
   }
   function printResume(){
     try{
@@ -784,7 +826,7 @@ if(!reduce){
   }
   function scrollToResume(){
     const el=document.getElementById('resume');
-    if(el)window.scrollTo({top:el.getBoundingClientRect().top+window.scrollY,behavior:reduce?'auto':'smooth'});
+    if(el)smoothScrollTo(el,{duration:1.05});
   }
 
   flipBtn.addEventListener('click',flipPage);
