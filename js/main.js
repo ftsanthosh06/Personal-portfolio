@@ -47,7 +47,7 @@ function intro(){
    .add(()=>pre.remove())
    .add(typeLoop);
 }
-const msgs=['Hello, I’m Santhosh Kumar C.','Full-stack developer in Trichy.','I built and deployed Movie-Mate.','Scroll to step inside.'];
+const msgs=['Hello, I’m Santhosh Kumar C.','Full-stack developer in Trichy.','Built Movie-Mate & ResumeForge.','Scroll to step inside.'];
 const msgEl=document.getElementById('msg');
 function typeLoop(){let i=0,j=0,del=false;(function s(){const w=msgs[i];msgEl.textContent=w.slice(0,j);
   if(!del&&j===w.length){del=true;return setTimeout(s,1600)}
@@ -319,10 +319,10 @@ function setBtnLabel(btn,txt){
   const dots=document.querySelectorAll('.pend-dot'),nudgeBtn=document.getElementById('pendNudge');
 
   const states=[
-    {name:'DEEP TEAL · ANTON',title:'CRAFTING FULL-STACK SYSTEMS',sub:'React, Python & MySQL engineered with Paco-like clarity.',bob:0xFF7847,ring:0xF5EFE2},
-    {name:'WARM CREAM · INSTRUMENT SERIF',title:'Built & Shipped Movie-Mate',sub:'Live movie ratings, reviews & discovery on Render and Vercel.',bob:0xC24115,ring:0x082428},
+    {name:'DEEP TEAL · ANTON',title:'CRAFTING FULL-STACK SYSTEMS',sub:'React JS, Python, MySQL & PostgreSQL engineered clearly.',bob:0xFF7847,ring:0xF5EFE2},
+    {name:'WARM CREAM · INSTRUMENT SERIF',title:'Movie-Mate & ResumeForge',sub:'Movie discovery on Render/Vercel & tailored PDF matching.',bob:0xC24115,ring:0x082428},
     {name:'BURNT ORANGE · SYNE DISPLAY',title:'PRECISION IN EVERY MOTION',sub:'Weighted 0.12 lerp physics, 3D geometry & tactile ripples.',bob:0x082428,ring:0xFAF6EC},
-    {name:'ABYSSAL TEAL · SPACE MONO',title:'READY TO BUILD WITH YOU',sub:'Open to Trichy, Chennai, Remote & Hybrid roles.',bob:0xFF8856,ring:0xF5EFE2}
+    {name:'ABYSSAL TEAL · SPACE MONO',title:'READY TO BUILD WITH YOU',sub:'Open to Trichy, Chennai, Live, Remote & Hybrid roles.',bob:0xFF8856,ring:0xF5EFE2}
   ];
   let idx=0,lastSign=1,swingBoost=0,manualHold=0,lastSwitch=0,scramRaf=0,glitchTimer=null;
   const GLYPHS='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789·-';
@@ -606,18 +606,135 @@ gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:'.intro',start:'top
  .from('.l2-inner > *',{y:26,opacity:0,stagger:.06,duration:.26},.65)
  .to({},{duration:.12});
 
-/* project work cards: Lift & Shadow grid reveals + mask wipes */
-document.querySelectorAll('.work-card').forEach((card,i)=>{
-  const mask=card.querySelector('.mask');
-  if(mask){
-    gsap.to(mask,{scaleX:0,transformOrigin:'right center',duration:1,ease:'expo.inOut',
-      scrollTrigger:{trigger:card,start:'top 82%',toggleActions:'play none none reverse'}});
-  }
-  if(!reduce){
-    gsap.from(card,{y:36,opacity:0,duration:.78,delay:(i%2)*.08,ease:'expo.out',clearProps:'transform',
+/* project work cards: Lift & Shadow reveals + Shared-Element FLIP Morph modal */
+const workCards=document.querySelectorAll('.work-card');
+if(!reduce){
+  workCards.forEach((card,i)=>{
+    gsap.from(card,{y:36,opacity:0,duration:.78,delay:i*.1,ease:'expo.out',clearProps:'transform',
       scrollTrigger:{trigger:card,start:'top 86%'}});
+  });
+}
+
+(function initWorkMorph(){
+  const PROJECTS={
+    moviemate:{
+      num:'01',
+      status:'Deployed · Internship',
+      title:'Movie-Mate',
+      stack:'React · Flask · MySQL',
+      objective:'To develop a user-friendly platform where users can explore movies, submit ratings and reviews, and discover movies based on community feedback.',
+      bullets:[
+        'Enables users to write reviews, and provide ratings based on their viewing experience.',
+        'Calculates average movie ratings and supports search and filtering for easier movie discovery.',
+        'Provides recommendations based on ratings and user preferences to help users discover relevant movies.'
+      ],
+      tags:['React JS','Flask','MySQL','REST APIs','Render','Vercel']
+    },
+    resumeforge:{
+      num:'02',
+      status:'Ongoing · Full-Stack',
+      title:'ResumeForge',
+      stack:'Flask · PostgreSQL (Neon) · JavaScript · ReportLab · TF-IDF',
+      objective:'ResumeForge is a full-stack web application that helps students and freshers build professional resumes and tailor them to specific job descriptions. It generates a clean PDF and gives a transparent match score showing which skills align with a role and which are missing.',
+      bullets:[
+        'Creates and saves multiple resume versions, so users can tailor each one for a different role.',
+        'Provides a live preview and downloadable PDF of the resume.',
+        'Compares a resume with a pasted job description, showing a match score, matched and missing skills, and improvement suggestions.',
+        'Stores user accounts and resume data in a relational database, with secure password hashing.'
+      ],
+      tags:['Flask','PostgreSQL (Neon)','JavaScript','ReportLab','TF-IDF','Render']
+    }
+  };
+  const modal=document.getElementById('workModal'),shell=document.getElementById('workMorphShell'),closeBtn=document.getElementById('wmClose');
+  const numEl=document.getElementById('wmNum'),statusEl=document.getElementById('wmStatus'),titleEl=document.getElementById('wmTitle'),stackEl=document.getElementById('wmStack'),objEl=document.getElementById('wmObj'),listEl=document.getElementById('wmList'),tagsEl=document.getElementById('wmTags');
+  if(!modal||!shell)return;
+  attachRipple(closeBtn);
+
+  let activeCard=null,animating=false;
+
+  function renderProject(key){
+    const data=PROJECTS[key];
+    if(!data)return false;
+    modal.dataset.project=key;
+    numEl.textContent=data.num;
+    statusEl.textContent=data.status;
+    titleEl.textContent=data.title;
+    stackEl.textContent=data.stack;
+    objEl.textContent=data.objective;
+    listEl.innerHTML='';
+    data.bullets.forEach(txt=>{const li=document.createElement('li');li.textContent=txt;listEl.appendChild(li);});
+    tagsEl.innerHTML='';
+    data.tags.forEach(tag=>{const sp=document.createElement('span');sp.textContent=tag;tagsEl.appendChild(sp);});
+    return true;
   }
-});
+
+  function openProject(card){
+    const key=card.dataset.project;
+    if(animating||!modal.hidden||!renderProject(key))return;
+    activeCard=card;
+    curBd.ts=0;curDot.ts=1;
+    const first=card.getBoundingClientRect();
+    modal.hidden=false;
+    modal.setAttribute('aria-hidden','false');
+    document.body.style.overflow='hidden';
+    if(lenis)lenis.stop();
+    gsap.set(shell,{clearProps:'transform,opacity'});
+    gsap.set('.wm-extra',{clearProps:'transform,opacity'});
+    const last=shell.getBoundingClientRect();
+    card.classList.add('is-morph-source');
+
+    if(reduce){closeBtn.focus();return;}
+    animating=true;
+    const dx=first.left+first.width/2-(last.left+last.width/2);
+    const dy=first.top+first.height/2-(last.top+last.height/2);
+    const sx=Math.max(.2,first.width/last.width);
+    const sy=Math.max(.2,first.height/last.height);
+    gsap.fromTo(modal,{opacity:0},{opacity:1,duration:.26,ease:'power2.out'});
+    gsap.fromTo(shell,{x:dx,y:dy,scaleX:sx,scaleY:sy},{x:0,y:0,scaleX:1,scaleY:1,duration:.46,ease:'expo.out',clearProps:'transform',onComplete:()=>{animating=false;closeBtn.focus();}});
+    gsap.fromTo('.wm-extra',{y:12,opacity:0},{y:0,opacity:1,duration:.3,delay:.16,stagger:.05,ease:'power2.out',clearProps:'transform,opacity'});
+  }
+
+  function finishClose(){
+    modal.hidden=true;
+    modal.setAttribute('aria-hidden','true');
+    gsap.set(modal,{clearProps:'opacity'});
+    gsap.set(shell,{clearProps:'transform,opacity'});
+    gsap.set('.wm-extra',{clearProps:'transform,opacity'});
+    if(activeCard){activeCard.classList.remove('is-morph-source');activeCard.focus({preventScroll:true});}
+    activeCard=null;
+    animating=false;
+    const rModal=document.getElementById('resumeModal'),rPrompt=document.getElementById('resumePrompt');
+    if((!rModal||rModal.hidden)&&(!rPrompt||rPrompt.hidden)){
+      document.body.style.overflow='';
+      if(lenis)lenis.start();
+    }
+  }
+
+  function closeProject(){
+    if(modal.hidden||animating)return;
+    if(reduce||!activeCard){finishClose();return;}
+    animating=true;
+    const target=activeCard.getBoundingClientRect();
+    const cur=shell.getBoundingClientRect();
+    const dx=target.left+target.width/2-(cur.left+cur.width/2);
+    const dy=target.top+target.height/2-(cur.top+cur.height/2);
+    const sx=Math.max(.2,target.width/cur.width);
+    const sy=Math.max(.2,target.height/cur.height);
+    gsap.to('.wm-extra',{opacity:0,duration:.14,ease:'power1.in'});
+    gsap.to(shell,{x:dx,y:dy,scaleX:sx,scaleY:sy,duration:.38,ease:'expo.inOut'});
+    gsap.to(modal,{opacity:0,duration:.34,delay:.06,ease:'power2.in',onComplete:finishClose});
+  }
+
+  workCards.forEach(card=>{
+    card.addEventListener('click',()=>openProject(card));
+    card.addEventListener('keydown',e=>{
+      if(e.key==='Enter'||e.key===' '){e.preventDefault();openProject(card);}
+    });
+  });
+  closeBtn.addEventListener('click',closeProject);
+  modal.addEventListener('click',e=>{if(e.target===modal)closeProject();});
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.hidden)closeProject();});
+})();
 
 /* scroll progress + pour scroll features + hanging/falling boxes + contact graphic motions */
 gsap.to('.prog',{scaleX:1,ease:'none',scrollTrigger:{trigger:document.body,start:'top top',end:'bottom bottom',scrub:.2}});
