@@ -277,9 +277,9 @@ function setBtnLabel(btn,txt){
   });
 })();
 
-/* Static boxes: 3D tilt (0.12 lerp) + Detaching Arrow Satellite + Elastic Border-Radius Squish */
+/* Static boxes outside #work: 3D tilt (0.12 lerp) + Detaching Arrow Satellite + Elastic Border-Radius Squish */
 (function initAwBoxes(){
-  document.querySelectorAll('.feat > div,.skill,.hobby-card,.resume-glass').forEach(box=>{
+  document.querySelectorAll('.skill,.hobby-card,.resume-glass').forEach(box=>{
     box.classList.add('aw-box');
     if(!box.querySelector(':scope > .box-sat')){
       const sat=document.createElement('span');
@@ -606,60 +606,18 @@ gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:'.intro',start:'top
  .from('.l2-inner > *',{y:26,opacity:0,stagger:.06,duration:.26},.65)
  .to({},{duration:.12});
 
-/* pinned Scroll-Driven Stack & Carousel: cards fan out, overlap, and slide smoothly */
-(function initProjectStack(){
-  const work=document.querySelector('.work'),c1=work.querySelector('.w1'),c2=work.querySelector('.w2'),c3=work.querySelector('.w3');
-  const countEl=document.getElementById('workCount'),pills=document.querySelectorAll('.stack-pill');
-  const prevBtn=document.getElementById('stackPrev'),nextBtn=document.getElementById('stackNext');
-  const m1=c1.querySelector('.mask'),m2=c2.querySelector('.mask');
-  if(!work||!c1||!c2||!c3)return;
-
-  let activeCard=0;
-  function setStackUi(idx){
-    activeCard=idx;
-    countEl.textContent=`0${idx+1} / 03`;
-    pills.forEach((p,i)=>p.classList.toggle('is-active',i===idx));
-    if(prevBtn)prevBtn.disabled=idx===0;
-    if(nextBtn)nextBtn.disabled=idx===2;
+/* project work cards: Lift & Shadow grid reveals + mask wipes */
+document.querySelectorAll('.work-card').forEach((card,i)=>{
+  const mask=card.querySelector('.mask');
+  if(mask){
+    gsap.to(mask,{scaleX:0,transformOrigin:'right center',duration:1,ease:'expo.inOut',
+      scrollTrigger:{trigger:card,start:'top 82%',toggleActions:'play none none reverse'}});
   }
-
-  gsap.set(c1,{xPercent:0,y:0,scale:1,rotateZ:0,rotateX:0,opacity:1,zIndex:3});
-  gsap.set(c2,{xPercent:6,y:18,scale:.94,rotateZ:3.2,rotateX:0,opacity:.92,zIndex:2});
-  gsap.set(c3,{xPercent:12,y:36,scale:.88,rotateZ:6.4,rotateX:0,opacity:.82,zIndex:1});
-
-  gsap.to(m1,{scaleX:0,transformOrigin:'right center',duration:1.05,ease:'expo.inOut',
-    scrollTrigger:{trigger:work,start:'top 62%',toggleActions:'play none none reverse'}});
-
-  const st=ScrollTrigger.create({
-    trigger:work,start:'top top',end:'+=240%',pin:true,scrub:.22,invalidateOnRefresh:true,
-    animation:gsap.timeline({defaults:{ease:'none'}})
-      .to(c1,{xPercent:-108,y:-20,rotateZ:-7,scale:.9,opacity:0,duration:.42},.06)
-      .to(c2,{xPercent:0,y:0,scale:1,rotateZ:0,opacity:1,duration:.42},.06)
-      .to(c3,{xPercent:6,y:18,scale:.94,rotateZ:3.2,opacity:.92,duration:.42},.06)
-      .to(m2,{scaleX:0,transformOrigin:'right center',duration:.24,ease:'expo.inOut'},.32)
-      .to(c2,{xPercent:-108,y:-20,rotateZ:-7,scale:.9,opacity:0,duration:.42},.52)
-      .to(c3,{xPercent:0,y:0,scale:1,rotateZ:0,opacity:1,duration:.42},.52)
-      .from('.w3 .feat > div',{y:-18,opacity:0,stagger:.04,duration:.22,ease:'power2.out'},.58),
-    onUpdate:self=>{
-      const p=self.progress;
-      setStackUi(p<.36?0:p<.74?1:2);
-    }
-  });
-
-  const targets=[0,.48,.96];
-  function goCard(i){
-    const idx=Math.max(0,Math.min(2,i));
-    const y=st.start+(st.end-st.start)*targets[idx];
-    smoothScrollTo(y,{duration:.95});
+  if(!reduce){
+    gsap.from(card,{y:36,opacity:0,duration:.78,delay:(i%2)*.08,ease:'expo.out',clearProps:'transform',
+      scrollTrigger:{trigger:card,start:'top 86%'}});
   }
-  pills.forEach(p=>{
-    attachRipple(p);
-    p.addEventListener('click',()=>goCard(Number(p.dataset.card)||0));
-  });
-  if(prevBtn)prevBtn.addEventListener('click',()=>goCard(activeCard-1));
-  if(nextBtn)nextBtn.addEventListener('click',()=>goCard(activeCard+1));
-  setStackUi(0);
-})();
+});
 
 /* scroll progress + pour scroll features + hanging/falling boxes + contact graphic motions */
 gsap.to('.prog',{scaleX:1,ease:'none',scrollTrigger:{trigger:document.body,start:'top top',end:'bottom bottom',scrub:.2}});

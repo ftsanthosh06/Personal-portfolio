@@ -76,38 +76,31 @@
 
 <div class="mq a" aria-hidden="true"><div><span>Full-stack developer</span><span>React</span><span>MySQL</span><span>Movie-Mate</span><span>Full-stack developer</span><span>React</span><span>MySQL</span><span>Movie-Mate</span></div></div>
 
-<section class="work" id="work">
+<section class="work pad" id="work">
   <svg class="deco deco-work" viewBox="0 0 600 600" aria-hidden="true">
     <circle class="orb-slow" cx="300" cy="300" r="240" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="10 14"/>
     <circle class="orb-rev" cx="300" cy="300" r="170" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="4 10"/>
     <polygon class="geo-float" points="300,75 495,187 495,413 300,525 105,413 105,187" fill="none" stroke="currentColor" stroke-width="1"/>
   </svg>
-  <div class="work-wrap pad">
+  <div class="work-wrap">
     <div class="work-head">
-      <div class="head"><h2>Selected work</h2><p>Scroll to unstack Movie-Mate cards.</p></div>
-      <div class="stack-nav">
-        <button type="button" class="g-btn stack-arrow" id="stackPrev" aria-label="Previous project card">←</button>
-        <span class="work-count" id="workCount">01 / 03</span>
-        <button type="button" class="g-btn stack-arrow" id="stackNext" aria-label="Next project card">→</button>
-        <div class="stack-pills" role="tablist" aria-label="Project stack cards">
-          <button type="button" class="stack-pill is-active" data-card="0">01 Sign-In</button>
-          <button type="button" class="stack-pill" data-card="1">02 Admin</button>
-          <button type="button" class="stack-pill" data-card="2">03 What it does</button>
-        </div>
-      </div>
+      <div class="head"><h2>Selected work</h2><p>Movie-Mate (deployed) &amp; ResumeForge (ongoing).</p></div>
+      <span class="work-count">02 Projects · Hover to lift</span>
     </div>
-    <div class="stack" id="workStack">
-      <article class="panel w1" data-explore>
+    <div class="work-grid">
+      <article class="work-card w1" data-explore>
         <div class="vis"><img src="images/moviemate-login.jpg" alt="Movie-Mate sign-in screen" loading="lazy"><div class="mask"></div></div>
         <div class="meta"><h3>Movie-Mate</h3><span>React · Flask · MySQL</span></div>
         <p>A movie rating and review platform where people explore movies, rate them and write reviews. Sign in with a username or Google. Built during my internship at Orvionar Tech and deployed on Render and Vercel.</p>
       </article>
-      <article class="panel w2" data-explore>
+
+      <article class="work-card w2" data-explore>
         <div class="vis"><img src="images/moviemate-admin.jpg" alt="Movie-Mate admin dashboard with user, movie and review counts" loading="lazy"><div class="mask"></div></div>
         <div class="meta"><h3>Admin dashboard</h3><span>Users · Movies · Reviews</span></div>
         <p>Admins see user, movie and review counts at a glance, and can promote users, reset passwords or remove accounts.</p>
       </article>
-      <article class="panel w3" data-explore>
+
+      <article class="work-card w3" data-explore>
         <div class="meta"><h3>What it does</h3><span>Community-driven discovery</span></div>
         <p>End-to-end movie discovery flow from user sign-in to real-time rating aggregation and admin moderation.</p>
         <div class="feat">
@@ -117,11 +110,27 @@
           <div><b>04</b><span><h4>Auth &amp; admin control</h4><p>Username or Google sign-in, role promotion, password resets, and live platform counts.</p></span></div>
         </div>
       </article>
+
+      <article class="work-card w4" data-explore>
+        <div class="vis rf-vis">
+          <div class="rf-ui" aria-hidden="true">
+            <div class="rf-top"><i></i><i></i><i></i><span>ResumeForge · AI Workspace</span><em>Ongoing</em></div>
+            <div class="rf-cols">
+              <div class="rf-pane"><b>AI Builder</b><span>Guided section drafting &amp; smart phrasing</span></div>
+              <div class="rf-pane"><b>Organizer</b><span>Sort &amp; manage resumes by target role</span></div>
+              <div class="rf-pane"><b>Clean Layout</b><span>Structured formatting ready for export</span></div>
+            </div>
+          </div>
+          <div class="mask"></div>
+        </div>
+        <div class="meta"><h3>ResumeForge</h3><span>Ongoing · AI Resume Builder &amp; Organizer</span></div>
+        <p>Currently building ResumeForge, an AI resume builder and organizer designed to help structure, tailor, and organize resumes cleanly in one workspace.</p>
+      </article>
     </div>
   </div>
 </section>
 
-<div class="mq b r" aria-hidden="true"><div><span>Movie-Mate</span><span>Render</span><span>Vercel</span><span>Full-stack</span><span>Movie-Mate</span><span>Render</span><span>Vercel</span><span>Full-stack</span></div></div>
+<div class="mq b r" aria-hidden="true"><div><span>Movie-Mate</span><span>ResumeForge</span><span>Render</span><span>Vercel</span><span>Movie-Mate</span><span>ResumeForge</span><span>Render</span><span>Vercel</span></div></div>
 
 <section class="exp light pad" id="experience">
   <svg class="deco deco-exp" viewBox="0 0 420 420" aria-hidden="true">
