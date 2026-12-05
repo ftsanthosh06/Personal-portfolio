@@ -673,9 +673,11 @@ if(!reduce){
     if(animating||!modal.hidden||!renderProject(key))return;
     activeCard=card;
     curBd.ts=0;curDot.ts=1;
-    const first=card.getBoundingClientRect();
+    const sourceEl=card.querySelector('.folder-pocket')||card;
+    const first=sourceEl.getBoundingClientRect();
     modal.hidden=false;
     modal.setAttribute('aria-hidden','false');
+    document.documentElement.style.overflow='hidden';
     document.body.style.overflow='hidden';
     if(lenis)lenis.stop();
     gsap.set(shell,{clearProps:'transform,opacity'});
@@ -705,6 +707,7 @@ if(!reduce){
     animating=false;
     const rModal=document.getElementById('resumeModal'),rPrompt=document.getElementById('resumePrompt');
     if((!rModal||rModal.hidden)&&(!rPrompt||rPrompt.hidden)){
+      document.documentElement.style.overflow='';
       document.body.style.overflow='';
       if(lenis)lenis.start();
     }
@@ -714,7 +717,7 @@ if(!reduce){
     if(modal.hidden||animating)return;
     if(reduce||!activeCard){finishClose();return;}
     animating=true;
-    const target=activeCard.getBoundingClientRect();
+    const target=(activeCard.querySelector('.folder-pocket')||activeCard).getBoundingClientRect();
     const cur=shell.getBoundingClientRect();
     const dx=target.left+target.width/2-(cur.left+cur.width/2);
     const dy=target.top+target.height/2-(cur.top+cur.height/2);
@@ -800,7 +803,7 @@ if(!reduce){
   const book=document.getElementById('resumeBook'),stage=document.getElementById('resumeStage'),pdfWrap=document.getElementById('resumePdfWrap'),frame=document.getElementById('resumeFrame');
   const flipBtn=document.getElementById('resumeFlipBtn'),modeBtn=document.getElementById('resumeModeBtn'),fsBtn=document.getElementById('resumeFsBtn'),printBtn=document.getElementById('resumePrintBtn'),copyBtn=document.getElementById('resumeCopyBtn');
   const pageBadge=document.getElementById('resumePageBadge'),feedback=document.getElementById('resumeFeedback');
-  const modal=document.getElementById('resumeModal'),modalStage=document.getElementById('modalStage'),modalFrame=document.getElementById('resumeModalFrame');
+  const modal=document.getElementById('resumeModal'),modalBody=document.getElementById('modalBody'),modalStage=document.getElementById('modalStage'),modalFrame=document.getElementById('resumeModalFrame');
   const modalFlipBtn=document.getElementById('modalFlipBtn'),modalModeBtn=document.getElementById('modalModeBtn'),modalPageBadge=document.getElementById('modalPageBadge'),modalPrintBtn=document.getElementById('modalPrintBtn'),modalClose=document.getElementById('resumeModalClose');
   const promptEl=document.getElementById('resumePrompt'),askBtn=document.getElementById('resumeAskBtn'),promptClose=document.getElementById('promptClose');
   const promptDownload=document.getElementById('promptDownload'),promptFs=document.getElementById('promptFullscreen'),promptFlip=document.getElementById('promptFlip'),promptCopy=document.getElementById('promptCopy'),promptJump=document.getElementById('promptJump');
@@ -823,11 +826,16 @@ if(!reduce){
     if(pdfMode)togglePdfMode(false);
     flipped=!flipped;
     syncFlip();
+    if(!modal.hidden&&modalBody)modalBody.scrollTop=0;
     setTimeout(()=>ScrollTrigger.refresh(),420);
   }
   function togglePdfMode(force){
     pdfMode=typeof force==='boolean'?force:!pdfMode;
     const inModal=!modal.hidden;
+    if(modalBody){
+      modalBody.classList.toggle('is-pdf-mode',pdfMode);
+      modalBody.scrollTop=0;
+    }
     if(pdfMode){
       if(inModal){
         if(!modalFrame.src)modalFrame.src='assets/Santhosh_Resume.pdf#view=FitH';
@@ -848,9 +856,21 @@ if(!reduce){
     }
     setTimeout(()=>ScrollTrigger.refresh(),150);
   }
+  function unlockScrollIfIdle(){
+    const wModal=document.getElementById('workModal');
+    if(modal.hidden&&promptEl.hidden&&(!wModal||wModal.hidden)){
+      document.documentElement.style.overflow='';
+      document.body.style.overflow='';
+      if(lenis)lenis.start();
+    }
+  }
   function openModal(){
     closePrompt();
     modalStage.appendChild(book);
+    if(modalBody){
+      modalBody.classList.toggle('is-pdf-mode',pdfMode);
+      modalBody.scrollTop=0;
+    }
     if(pdfMode){
       if(!modalFrame.src)modalFrame.src='assets/Santhosh_Resume.pdf#view=FitH';
       modalStage.hidden=true;modalFrame.hidden=false;
@@ -858,29 +878,34 @@ if(!reduce){
       book.hidden=false;modalStage.hidden=false;modalFrame.hidden=true;
     }
     modal.hidden=false;modal.setAttribute('aria-hidden','false');
+    document.documentElement.style.overflow='hidden';
     document.body.style.overflow='hidden';
     if(lenis)lenis.stop();
-    if(!reduce)gsap.fromTo('.g-modal-shell',{scale:.95,opacity:0},{scale:1,opacity:1,duration:.28,ease:'power2.out'});
+    if(!reduce){
+      gsap.fromTo('.g-modal-shell',{scale:.95,opacity:0},{scale:1,opacity:1,duration:.28,ease:'power2.out',clearProps:'transform',onComplete:()=>{if(modalBody){modalBody.scrollTop=0;modalBody.focus({preventScroll:true});}}});
+    }else if(modalBody){
+      modalBody.focus({preventScroll:true});
+    }
   }
   function closeModal(){
     if(modal.hidden)return;
     stage.insertBefore(book,pdfWrap);
     if(pdfMode){book.hidden=true;pdfWrap.hidden=false;}else{book.hidden=false;pdfWrap.hidden=true;}
     modal.hidden=true;modal.setAttribute('aria-hidden','true');
-    document.body.style.overflow='';
-    if(lenis&&promptEl.hidden)lenis.start();
+    unlockScrollIfIdle();
     ScrollTrigger.refresh();
   }
   function openPrompt(){
     promptEl.hidden=false;promptEl.setAttribute('aria-hidden','false');
+    document.documentElement.style.overflow='hidden';
     document.body.style.overflow='hidden';
     if(lenis)lenis.stop();
-    if(!reduce)gsap.fromTo('.g-prompt-card',{y:18,scale:.96,opacity:0},{y:0,scale:1,opacity:1,duration:.26,ease:'power2.out'});
+    if(!reduce)gsap.fromTo('.g-prompt-card',{y:18,scale:.96,opacity:0},{y:0,scale:1,opacity:1,duration:.26,ease:'power2.out',clearProps:'transform'});
   }
   function closePrompt(){
     if(promptEl.hidden)return;
     promptEl.hidden=true;promptEl.setAttribute('aria-hidden','true');
-    if(modal.hidden){document.body.style.overflow='';if(lenis)lenis.start();}
+    unlockScrollIfIdle();
   }
   function printResume(){
     try{
@@ -925,6 +950,7 @@ if(!reduce){
   promptJump.addEventListener('click',()=>{closePrompt();scrollToResume()});
 
   modal.addEventListener('click',e=>{if(e.target===modal)closeModal()});
+  modal.addEventListener('wheel',e=>{if(!modal.hidden&&!pdfMode&&modalBody&&!modalBody.contains(e.target))modalBody.scrollTop+=e.deltaY},{passive:true});
   promptEl.addEventListener('click',e=>{if(e.target===promptEl)closePrompt()});
   addEventListener('keydown',e=>{
     if(e.key==='Escape'){closeModal();closePrompt()}

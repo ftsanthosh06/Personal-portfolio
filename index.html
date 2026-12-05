@@ -84,39 +84,81 @@
   </svg>
   <div class="work-wrap">
     <div class="work-head">
-      <div class="head"><h2>Selected work</h2><p>Movie-Mate &amp; ResumeForge · Click a project to expand.</p></div>
-      <span class="work-count">02 Projects · Hover to lift · Click to morph</span>
+      <div class="head"><h2>Selected work</h2><p>Movie-Mate &amp; ResumeForge · Hover to peek inside folders · Click to open.</p></div>
+      <span class="work-count">02 File Folders · Folder Tab Peek</span>
     </div>
     <div class="work-grid">
-      <article class="work-card w1" data-explore data-project="moviemate" tabindex="0" role="button" aria-label="Expand Movie-Mate project details">
-        <div class="work-top">
-          <span class="work-num">01</span>
-          <span class="work-status">Deployed · Internship</span>
+      <article class="work-card folder-card w1" data-explore data-project="moviemate" tabindex="0" role="button" aria-label="Expand Movie-Mate project details">
+        <div class="folder-tab" aria-hidden="true">
+          <span class="tab-num">01</span>
+          <span class="tab-label">MOVIE-MATE · DEPLOYED</span>
         </div>
-        <div class="meta"><h3>Movie-Mate</h3><span>React · Flask · MySQL</span></div>
-        <div class="work-what">
-          <span class="work-label">What it does</span>
-          <p>A user-friendly movie rating and review platform where users explore movies, write reviews, rate titles by viewing experience, search and filter catalog entries, and discover movies from average ratings and community recommendations.</p>
-        </div>
-        <div class="work-card-foot">
-          <span>Render · Vercel · REST APIs</span>
-          <span class="work-open-cue">Expand details</span>
+        <div class="folder-stage">
+          <div class="folder-back" aria-hidden="true"></div>
+          <div class="folder-thumbs" aria-hidden="true">
+            <figure class="f-thumb thumb-left">
+              <img src="images/moviemate-login.jpg" alt="" loading="lazy">
+              <figcaption>Sign-In &amp; Discovery</figcaption>
+            </figure>
+            <figure class="f-thumb thumb-right">
+              <img src="images/moviemate-admin.jpg" alt="" loading="lazy">
+              <figcaption>Ratings &amp; Admin</figcaption>
+            </figure>
+          </div>
+          <div class="folder-pocket">
+            <div class="folder-lip" aria-hidden="true"><span></span></div>
+            <div class="work-top">
+              <span class="work-num">01</span>
+              <span class="work-status">Deployed · Internship</span>
+            </div>
+            <div class="meta"><h3>Movie-Mate</h3><span>React · Flask · MySQL</span></div>
+            <div class="work-what">
+              <span class="work-label">What it does</span>
+              <p>A user-friendly movie rating and review platform where users explore movies, write reviews, rate titles by viewing experience, search and filter catalog entries, and discover movies from average ratings and community recommendations.</p>
+            </div>
+            <div class="work-card-foot">
+              <span>Render · Vercel · REST APIs</span>
+              <span class="work-open-cue">Open folder details</span>
+            </div>
+          </div>
         </div>
       </article>
 
-      <article class="work-card w4" data-explore data-project="resumeforge" tabindex="0" role="button" aria-label="Expand ResumeForge project details">
-        <div class="work-top">
-          <span class="work-num">02</span>
-          <span class="work-status">Ongoing · Full-Stack</span>
+      <article class="work-card folder-card w4" data-explore data-project="resumeforge" tabindex="0" role="button" aria-label="Expand ResumeForge project details">
+        <div class="folder-tab" aria-hidden="true">
+          <span class="tab-num">02</span>
+          <span class="tab-label">RESUMEFORGE · ONGOING</span>
         </div>
-        <div class="meta"><h3>ResumeForge</h3><span>Flask · PostgreSQL (Neon) · JS</span></div>
-        <div class="work-what">
-          <span class="work-label">What it does</span>
-          <p>Helps students and freshers create and save multiple tailored resume versions, preview and download clean ReportLab PDFs, and compare resumes against pasted job descriptions with transparent TF-IDF match scores and skill gaps.</p>
-        </div>
-        <div class="work-card-foot">
-          <span>ReportLab · TF-IDF · Neon DB</span>
-          <span class="work-open-cue">Expand details</span>
+        <div class="folder-stage">
+          <div class="folder-back" aria-hidden="true"></div>
+          <div class="folder-thumbs" aria-hidden="true">
+            <div class="f-thumb rf-thumb-sheet thumb-left">
+              <div class="rf-mini-head"><b>PDF EXPORT</b><em>ReportLab</em></div>
+              <div class="rf-mini-lines"><i></i><i></i><i class="short"></i></div>
+              <span class="rf-mini-tag">Live Preview · Multi-Version</span>
+            </div>
+            <div class="f-thumb rf-thumb-score thumb-right">
+              <div class="rf-mini-head"><b>TF-IDF MATCH</b><em>Neon DB</em></div>
+              <div class="rf-score-row"><strong>88%</strong><span>Aligned Skills &amp; Gaps</span></div>
+              <span class="rf-mini-tag">Job Description Tailoring</span>
+            </div>
+          </div>
+          <div class="folder-pocket">
+            <div class="folder-lip" aria-hidden="true"><span></span></div>
+            <div class="work-top">
+              <span class="work-num">02</span>
+              <span class="work-status">Ongoing · Full-Stack</span>
+            </div>
+            <div class="meta"><h3>ResumeForge</h3><span>Flask · PostgreSQL (Neon) · JS</span></div>
+            <div class="work-what">
+              <span class="work-label">What it does</span>
+              <p>Helps students and freshers create and save multiple tailored resume versions, preview and download clean ReportLab PDFs, and compare resumes against pasted job descriptions with transparent TF-IDF match scores and skill gaps.</p>
+            </div>
+            <div class="work-card-foot">
+              <span>ReportLab · TF-IDF · Neon DB</span>
+              <span class="work-open-cue">Open folder details</span>
+            </div>
+          </div>
         </div>
       </article>
     </div>
@@ -466,7 +508,7 @@
 <footer><span>© 2026 Santhosh Kumar C</span><span>Tiruchirappalli, Tamil Nadu</span></footer>
 
 <!-- Glassmorphism Résumé Fullscreen Modal -->
-<div class="g-modal" id="resumeModal" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-label="Full screen résumé viewer">
+<div class="g-modal" id="resumeModal" data-lenis-prevent hidden aria-hidden="true" role="dialog" aria-modal="true" aria-label="Full screen résumé viewer">
   <div class="g-modal-shell">
     <div class="g-modal-bar">
       <div class="g-modal-title">
@@ -482,7 +524,7 @@
         <button type="button" class="g-btn close-btn" id="resumeModalClose">Close</button>
       </div>
     </div>
-    <div class="g-modal-body" id="modalBody">
+    <div class="g-modal-body" id="modalBody" data-lenis-prevent tabindex="0">
       <div class="resume-stage modal-stage" id="modalStage"></div>
       <iframe class="g-modal-frame" id="resumeModalFrame" hidden title="Santhosh Kumar C Résumé Full Screen PDF"></iframe>
     </div>
@@ -508,8 +550,8 @@
 </div>
 
 <!-- Shared-Element Morphing Project Detail Modal -->
-<div class="g-modal work-modal" id="workModal" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="wmTitle">
-  <div class="wm-shell" id="workMorphShell">
+<div class="g-modal work-modal" id="workModal" data-lenis-prevent hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="wmTitle">
+  <div class="wm-shell" id="workMorphShell" data-lenis-prevent>
     <div class="wm-head wm-extra">
       <div class="wm-top">
         <span class="work-num" id="wmNum">01</span>
