@@ -1,4 +1,6 @@
 
+(() => {
+'use strict';
 gsap.registerPlugin(ScrollTrigger);
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
@@ -852,4 +854,5 @@ if(!reduce){
   addEventListener('keydown',e=>{
     if(e.key==='Escape'){closeModal();closePrompt()}
   });
+})();
 })();
