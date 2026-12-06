@@ -322,7 +322,14 @@ function setBtnLabel(btn,txt){
     {name:'DEEP TEAL · ANTON',title:'CRAFTING FULL-STACK SYSTEMS',sub:'React JS, Python, MySQL & PostgreSQL engineered clearly.',bob:0xFF7847,ring:0xF5EFE2},
     {name:'WARM CREAM · INSTRUMENT SERIF',title:'Movie-Mate & ResumeForge',sub:'Movie discovery on Render/Vercel & tailored PDF matching.',bob:0xC24115,ring:0x082428},
     {name:'BURNT ORANGE · SYNE DISPLAY',title:'PRECISION IN EVERY MOTION',sub:'Weighted 0.12 lerp physics, 3D geometry & tactile ripples.',bob:0x082428,ring:0xFAF6EC},
-    {name:'ABYSSAL TEAL · SPACE MONO',title:'READY TO BUILD WITH YOU',sub:'Open to Trichy, Chennai, Live, Remote & Hybrid roles.',bob:0xFF8856,ring:0xF5EFE2}
+    {name:'ABYSSAL TEAL · SPACE MONO',title:'READY TO BUILD WITH YOU',sub:'Open to Trichy, Chennai, Live, Remote & Hybrid roles.',bob:0xFF8856,ring:0xF5EFE2},
+    {name:'MIDNIGHT INDIGO · SYNE DISPLAY',title:'SHIPPING REAL WEB APPS',sub:'Full-stack builds with React, Flask, MySQL & Neon PostgreSQL.',bob:0xFBBF24,ring:0xA5B4FC},
+    {name:'EMERALD INK · SPACE MONO',title:'CLEAN CODE & SOLID SCHEMA',sub:'Relational data models, REST endpoints & secure hashing.',bob:0x34D399,ring:0xD1FAE5},
+    {name:'ROYAL PLUM · ANTON',title:'MOVIE-MATE LIVE PLATFORM',sub:'Community ratings, search filters & tailored recommendations.',bob:0xF472B6,ring:0xE9D5FF},
+    {name:'OCHRE GOLD · INSTRUMENT SERIF',title:'ResumeForge AI Workspace',sub:'Multiple tailored versions, ReportLab PDFs & TF-IDF matching.',bob:0x082428,ring:0xFFFBEB},
+    {name:'CRIMSON VELVET · SYNE DISPLAY',title:'DEBUG · TEST · ITERATE',sub:'Sharpened through internship delivery & chess strategy.',bob:0xFB7185,ring:0xFFE4E6},
+    {name:'SLATE COBALT · SPACE MONO',title:'CLOUD READY DEPLOYMENTS',sub:'Automated GitHub workflows live on Render and Vercel.',bob:0x38BDF8,ring:0xBAE6FD},
+    {name:'SAGE PARCHMENT · ANTON',title:'B.SC. COMPUTER SCIENCE',sub:'St. Joseph’s College · 06/2024 – 05/2027 · CGPA 7.36 / 10.',bob:0xC24115,ring:0x0F383D}
   ];
   let idx=0,lastSign=1,swingBoost=0,manualHold=0,lastSwitch=0,scramRaf=0,glitchTimer=null;
   const GLYPHS='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789·-';
@@ -370,7 +377,7 @@ function setBtnLabel(btn,txt){
     lastSwitch=performance.now();
     const st=states[idx];
     section.setAttribute('data-state',String(idx));
-    tagNode.textContent=`0${idx+1} / 04 · 3D PENDULUM MOTION`;
+    tagNode.textContent=`${String(idx+1).padStart(2,'0')} / ${String(states.length).padStart(2,'0')} · 3D PENDULUM MOTION`;
     dots.forEach((d,i)=>d.classList.toggle('is-active',i===idx));
     if(animate&&!reduce){
       scrambleGlitch(msgNode,st.title,280,true);
